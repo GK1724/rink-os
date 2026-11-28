@@ -2,29 +2,73 @@
   "meta": {
     "team": "TOR",
     "season": "20262027",
-    "generated_at_utc": "2026-11-27T14:56:39.660548+00:00",
+    "generated_at_utc": "2026-11-28T14:55:40.067550+00:00",
     "source": "NHL standings/now + stats team summary"
   },
-  "gp": 26,
-  "wins": 9,
+  "gp": 27,
+  "wins": 10,
   "losses": 14,
   "ot_losses": 3,
-  "record": "9-14-3",
-  "points": 21,
-  "pts_pct": 0.4038,
-  "pts_pct_display": ".404",
-  "points_pace_82": 66.2,
-  "games_remaining": 56,
+  "record": "10-14-3",
+  "points": 23,
+  "pts_pct": 0.4259,
+  "pts_pct_display": ".426",
+  "points_pace_82": 69.9,
+  "games_remaining": 55,
   "division": "Atlantic",
   "division_seq": 8,
   "division_ordinal": "8th",
-  "goals_for": 82,
-  "goals_against": 92,
-  "ga_per_game": 3.54,
-  "ga_rank_nhl": 27,
-  "ga_rank_ordinal": "27th",
-  "l10_record": "1-8-1",
-  "streak": "W1",
-  "pp_pct": 25.35,
-  "pk_pct": 82.28
+  "goals_for": 85,
+  "goals_against": 93,
+  "ga_per_game": 3.44,
+  "ga_rank_nhl": 25,
+  "ga_rank_ordinal": "25th",
+  "l10_record": "2-7-1",
+  "streak": "W2",
+  "pp_pct": 24.32,
+  "pk_pct": 82.14,
+  "model": {
+    "cf_pct": 48.2,
+    "xgf": 49.16,
+    "xga": 54.64,
+    "xgf_pct": 47.4,
+    "hda_against": 171,
+    "goaltenders": [
+      {
+        "name": "Sergei Bobrovsky",
+        "gsax": -5.82,
+        "sv_pct": 0.869,
+        "hd_sv_pct": 0.785
+      },
+      {
+        "name": "Anthony Stolarz",
+        "gsax": 1.7,
+        "sv_pct": 0.905,
+        "hd_sv_pct": 0.79
+      }
+    ],
+    "xg_validation": {
+      "version": "v2-gradient-boosting",
+      "fenwick_validation_20252026": {
+        "holdout_season": "20252026",
+        "log_loss": 0.2271,
+        "auc": 0.7661,
+        "pred_goals": 2596.0,
+        "actual_goals": 2494,
+        "n_holdout": 34417,
+        "old_model_log_loss": 0.2518,
+        "old_model_auc": 0.6963,
+        "base_rate_log_loss": 0.26
+      },
+      "sog_validation_20252026": {
+        "holdout_season": "20252026",
+        "scope": "shots on goal only",
+        "log_loss": 0.3015,
+        "auc": 0.7613,
+        "pred_goals": 2513.6,
+        "actual_goals": 2494,
+        "n_holdout": 22314
+      }
+    }
+  }
 }
