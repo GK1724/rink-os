@@ -27,6 +27,8 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from scipy import sparse
+from sklearn.linear_model import Ridge
 
 DATA_DIR = Path("./rink_os_data")
 MODEL_DIR = Path(__file__).resolve().parent
@@ -211,9 +213,114 @@ def build_5v5_pair_chemistry(shots: pd.DataFrame, players: pd.DataFrame, min_cor
     return sorted(output, key=lambda x: x["cf"] + x["ca"], reverse=True)
 
 
+GOALS_PER_WIN = 6.0
+RAPM_ALPHA = 300.0
+
+
+def build_player_impact(
+    shots: pd.DataFrame, shifts: pd.DataFrame, players: pd.DataFrame
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """RAPM player impact at 5v5: ridge regression on stint xG rates.
+
+    Each constant-lineup stint contributes two rows (each team attacking);
+    columns are offense coefficients for the attacking skaters and defense
+    coefficients for the defending skaters. Impacts are xG per 60 minutes.
+    WAR converts impact above replacement (15th percentile of regulars)
+    times ice time at 6.0 goals per win. Small samples are shrunk toward
+    zero by the ridge penalty — treat low-TOI numbers as provisional.
+    """
+    pos_map = {row["player_id"]: row["position_code"] for _, row in players.iterrows()}
+    name_map = {
+        row["player_id"]: f"{row['first_name']} {row['last_name']}"
+        for _, row in players.iterrows()
+    }
+
+    sh = shifts.copy()
+    sh["is_goalie"] = sh["player_id"].map(lambda p: pos_map.get(p) == "G")
+
+    stints: list[dict[str, Any]] = []
+    for (gid, period), grp in sh.groupby(["game_id", "period"]):
+        bounds = sorted(set(grp["start_seconds"]) | set(grp["end_seconds"]))
+        for t0, t1 in zip(bounds[:-1], bounds[1:]):
+            if t1 <= t0:
+                continue
+            on = grp[(grp["start_seconds"] <= t0) & (grp["end_seconds"] >= t1)]
+            tor = on[on["team_abbrev"] == "TOR"]
+            opp = on[on["team_abbrev"] != "TOR"]
+            tor_sk = tuple(sorted(p for p, g in zip(tor["player_id"], tor["is_goalie"]) if not g))
+            opp_sk = tuple(sorted(p for p, g in zip(opp["player_id"], opp["is_goalie"]) if not g))
+            if len(tor_sk) != 5 or len(opp_sk) != 5:
+                continue
+            stints.append({"game_id": gid, "period": period, "t0": t0, "t1": t1,
+                           "dur": t1 - t0, "tor": tor_sk, "opp": opp_sk,
+                           "xgf": 0.0, "xga": 0.0})
+    if not stints:
+        return [], {}
+
+    by_gp: dict[tuple[Any, Any], list[int]] = {}
+    for i, st in enumerate(stints):
+        by_gp.setdefault((st["game_id"], st["period"]), []).append(i)
+    f5 = shots[(shots["strength_state"] == "5v5") & (shots["is_fenwick"])]
+    for _, s in f5.iterrows():
+        for i in by_gp.get((s["game_id"], s["period"]), []):
+            st = stints[i]
+            if st["t0"] <= s["period_seconds"] < st["t1"]:
+                if s["is_tor_event"]:
+                    st["xgf"] += float(s["xg"])
+                else:
+                    st["xga"] += float(s["xg"])
+                break
+
+    plist = sorted({p for st in stints for p in st["tor"] + st["opp"]})
+    pidx = {p: i for i, p in enumerate(plist)}
+    n = len(plist)
+    rows, ys, ws = [], [], []
+    toi: dict[int, float] = {}
+    for st in stints:
+        for p in st["tor"] + st["opp"]:
+            toi[p] = toi.get(p, 0.0) + st["dur"] / 60.0
+        for atk, dfn, xg in ((st["tor"], st["opp"], st["xgf"]), (st["opp"], st["tor"], st["xga"])):
+            r = sparse.lil_matrix((1, 2 * n), dtype=float)
+            for p in atk:
+                r[0, pidx[p]] = 1.0
+            for p in dfn:
+                r[0, n + pidx[p]] = 1.0
+            rows.append(r)
+            ys.append(xg / (st["dur"] / 3600.0))
+            ws.append(st["dur"] / 60.0)
+    X = sparse.vstack(rows).tocsr()
+    model = Ridge(alpha=RAPM_ALPHA)
+    model.fit(X, np.array(ys), sample_weight=np.array(ws))
+    off = model.coef_[:n]
+    dfn = model.coef_[n:]
+
+    totals = off + dfn
+    reg = [totals[i] for i, p in enumerate(plist) if toi.get(p, 0) >= 100]
+    replacement = float(np.quantile(reg, 0.15)) if reg else 0.0
+
+    tor_ids = set(shifts[shifts["team_abbrev"] == "TOR"]["player_id"])
+    impact: list[dict[str, Any]] = []
+    for i, p in enumerate(plist):
+        if p not in tor_ids or pos_map.get(p) == "G":
+            continue
+        minutes = toi.get(p, 0.0)
+        impact.append({
+            "player_id": int(p),
+            "name": name_map.get(p, str(p)),
+            "toi_min_5v5": round(minutes, 1),
+            "off_rapm": round(float(off[i]), 3),
+            "def_rapm": round(float(dfn[i]), 3),
+            "total_rapm": round(float(totals[i]), 3),
+            "war": round(float((totals[i] - replacement) * (minutes / 60.0) / GOALS_PER_WIN), 2),
+        })
+    impact.sort(key=lambda d: d["total_rapm"], reverse=True)
+    return impact, {"replacement_level_xg60": round(replacement, 3), "alpha": RAPM_ALPHA}
+
+
 def run_metrics(data_dir: Path = DATA_DIR) -> dict[str, Any]:
     shots = pd.read_parquet(data_dir / "shot_events.parquet")
     players = pd.read_parquet(data_dir / "players.parquet")
+    shifts = pd.read_parquet(data_dir / "shifts.parquet")
 
     shots = add_shot_features(shots)
     shots["xg"] = compute_xg(shots)
@@ -222,6 +329,19 @@ def run_metrics(data_dir: Path = DATA_DIR) -> dict[str, Any]:
 
     goalies = build_goaltender_summary(shots, players)
     chemistry = build_5v5_pair_chemistry(shots, players)
+    impact, rapm_meta = build_player_impact(shots, shifts, players)
+
+    gp_played = int(shifts["game_id"].nunique()) or 1
+    skater_war = round(sum(p["war"] for p in impact), 2)
+    goalie_war = round(sum(g["gsax"] for g in goalies) / GOALS_PER_WIN, 2)
+    team_war = {
+        "skaters": skater_war,
+        "goalies": goalie_war,
+        "total_to_date": round(skater_war + goalie_war, 2),
+        "projected_82": round((skater_war + goalie_war) * 82 / gp_played, 1),
+        "games_played": gp_played,
+        **rapm_meta,
+    }
 
     f5 = shots[shots["strength_state"] == "5v5"]
     cf = int(f5[f5["is_tor_event"]].shape[0])
@@ -242,6 +362,8 @@ def run_metrics(data_dir: Path = DATA_DIR) -> dict[str, Any]:
         },
         "goaltenders": goalies,
         "top_5v5_pairs": chemistry[:40],
+        "player_impact": impact,
+        "team_war": team_war,
         "xg_model": {
             "version": "v2-gradient-boosting",
             "fenwick_validation_20252026": _load_bundle("xg_model.pkl")["validation"],
