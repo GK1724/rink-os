@@ -91,6 +91,9 @@ def build_summary() -> dict[str, Any]:
                 for g in m.get("goaltenders", [])
             ],
             "xg_validation": m.get("xg_model", {}),
+            "team_war": m.get("team_war", {}),
+            "impact_leaders": [p for p in m.get("player_impact", []) if p["toi_min_5v5"] >= 100][:5],
+            "impact_laggards": [p for p in m.get("player_impact", []) if p["toi_min_5v5"] >= 100][-3:],
         }
 
     return {
