@@ -2,7 +2,7 @@
   "meta": {
     "team": "TOR",
     "season": "20262027",
-    "generated_at_utc": "2026-11-28T14:55:40.067550+00:00",
+    "generated_at_utc": "2026-11-28T15:05:55.550235+00:00",
     "source": "NHL standings/now + stats team summary"
   },
   "gp": 27,
@@ -69,6 +69,91 @@
         "actual_goals": 2494,
         "n_holdout": 22314
       }
-    }
+    },
+    "team_war": {
+      "skaters": 2.42,
+      "goalies": -0.69,
+      "total_to_date": 1.73,
+      "projected_82": 7.5,
+      "games_played": 19,
+      "replacement_level_xg60": -0.171,
+      "alpha": 300.0
+    },
+    "impact_leaders": [
+      {
+        "player_id": 8477939,
+        "name": "William Nylander",
+        "toi_min_5v5": 276.2,
+        "off_rapm": -0.083,
+        "def_rapm": 0.452,
+        "total_rapm": 0.369,
+        "war": 0.41
+      },
+      {
+        "player_id": 8475166,
+        "name": "John Tavares",
+        "toi_min_5v5": 162.7,
+        "off_rapm": -0.028,
+        "def_rapm": 0.222,
+        "total_rapm": 0.194,
+        "war": 0.16
+      },
+      {
+        "player_id": 8475171,
+        "name": "Oliver Ekman-Larsson",
+        "toi_min_5v5": 281.6,
+        "off_rapm": 0.219,
+        "def_rapm": -0.03,
+        "total_rapm": 0.189,
+        "war": 0.28
+      },
+      {
+        "player_id": 8476853,
+        "name": "Morgan Rielly",
+        "toi_min_5v5": 266.3,
+        "off_rapm": 0.017,
+        "def_rapm": 0.164,
+        "total_rapm": 0.181,
+        "war": 0.26
+      },
+      {
+        "player_id": 8486067,
+        "name": "Gavin McKenna",
+        "toi_min_5v5": 215.0,
+        "off_rapm": 0.04,
+        "def_rapm": 0.078,
+        "total_rapm": 0.118,
+        "war": 0.17
+      }
+    ],
+    "impact_laggards": [
+      {
+        "player_id": 8476925,
+        "name": "Colton Sissons",
+        "toi_min_5v5": 179.5,
+        "off_rapm": -0.057,
+        "def_rapm": -0.178,
+        "total_rapm": -0.235,
+        "war": -0.03
+      },
+      {
+        "player_id": 8476927,
+        "name": "Teddy Blueger",
+        "toi_min_5v5": 191.1,
+        "off_rapm": -0.291,
+        "def_rapm": 0.051,
+        "total_rapm": -0.24,
+        "war": -0.04
+      },
+      {
+        "player_id": 8479772,
+        "name": "Zack MacEwen",
+        "toi_min_5v5": 105.4,
+        "off_rapm": -0.125,
+        "def_rapm": -0.226,
+        "total_rapm": -0.351,
+        "war": -0.05
+      }
+    ]
   }
 }
