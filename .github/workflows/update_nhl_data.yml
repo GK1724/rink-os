@@ -28,6 +28,7 @@ jobs:
       - name: Run NHL API ETL & Metrics Engine
         run: |
           python etl/rink_os_etl.py
+          python etl/league_etl.py
           python etl/build_metrics.py
           python etl/build_summary.py
 
