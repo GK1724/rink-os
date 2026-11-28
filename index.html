@@ -2342,11 +2342,26 @@
                            ['56 GP Remaining', s.games_remaining + ' GP Remaining'],
                            ['25.35%', Number(s.pp_pct).toFixed(2) + '%'],
                            ['82.28%', Number(s.pk_pct).toFixed(2) + '%']
-                         ];
-                 applyPairs(pairs);
+                         ];           
+        if (s.model) {
+          pairs.push(['54.5', s.model.xgf.toFixed(1)]);
+          pairs.push(['60.8', s.model.xga.toFixed(1)]);
+          pairs.push(['48.7%', s.model.cf_pct.toFixed(1) + '%']);
+          pairs.push(['47.3%', s.model.xgf_pct.toFixed(1) + '%']);
+          pairs.push(['188 HDA', s.model.hda_against + ' HDA']);
+          s.model.goaltenders.forEach(function (g) {
+            var v = (g.gsax >= 0 ? '+' : '') + g.gsax.toFixed(1) + ' GSAx';
+            if (g.name.indexOf('Stolarz') >= 0) pairs.push(['+3.4 GSAx', v]);
+            if (g.name.indexOf('Bobrovsky') >= 0) pairs.push(['-6.8 GSAx', v]);
+          });
+        }
+         applyPairs(pairs);
+
+           
          })
                   .catch(function () { /* feed unavailable: keep built-in values */ });
             })();
+  
 
             </script>
 </body>
