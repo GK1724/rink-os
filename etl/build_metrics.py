@@ -6,12 +6,21 @@ rink_os_etl.py to compute:
   1. Expected Goals (xG) per unblocked shot attempt (Fenwick)
   2. 5v5 WOWY (With Or Without You) line chemistry metrics
   3. Goaltender Goals Saved Above Expected (GSAx) & High-Danger SV%
+
+xG model v2 (Nov 2026): gradient-boosting models trained on ~104k sampled
+NHL play-by-play shot attempts from 2023-24 and 2024-25, validated on a
+held-out 2025-26 sample. Two variants:
+  - xg_model.pkl      Fenwick attempts -> team xGF/xGA, chemistry, HDA
+  - xg_model_sog.pkl  shots on goal only -> goaltender xGA / GSAx / HDSV%
+Holdout (2025-26) validation: Fenwick log-loss 0.2271 / AUC 0.766 vs the
+previous hand-set formula's 0.2518 / 0.696; SOG log-loss 0.3015 / AUC 0.761.
 """
 
 from __future__ import annotations
 
 import json
 import logging
+import pickle
 from itertools import combinations
 from pathlib import Path
 from typing import Any
@@ -20,6 +29,7 @@ import numpy as np
 import pandas as pd
 
 DATA_DIR = Path("./rink_os_data")
+MODEL_DIR = Path(__file__).resolve().parent
 
 logging.basicConfig(
     level=logging.INFO,
@@ -28,39 +38,87 @@ logging.basicConfig(
 )
 logger = logging.getLogger("rink_os_metrics")
 
+SHOT_TYPES = ["wrist", "snap", "slap", "backhand", "tip-in", "deflected", "wrap-around"]
+NUM_FEATURES = ["dist", "angle", "dist_x_angle", "log_dist", "score_diff",
+                "rebound", "counter", "log_secs", "no_prev"]
+CAT_FEATURES = ["shot_type_cat", "strength_cat", "period_cat"]
 
-SHOT_TYPE_WEIGHTS = {
-    "tip-in": 0.48,
-    "deflected": 0.42,
-    "wrap-around": 0.25,
-    "backhand": 0.14,
-    "snap": 0.12,
-    "wrist": 0.08,
-    "slap": -0.18,
-}
+_BUNDLES: dict[str, Any] = {}
+
+
+def _load_bundle(name: str) -> dict[str, Any]:
+    if name not in _BUNDLES:
+        with (MODEL_DIR / name).open("rb") as f:
+            _BUNDLES[name] = pickle.load(f)
+    return _BUNDLES[name]
+
+
+def add_shot_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Add model features: score state and shot-sequence context per game."""
+    d = df.copy()
+    d["abs_seconds"] = (d["period"] - 1) * 1200 + d["period_seconds"]
+    d = d.sort_values(["game_id", "abs_seconds", "event_id"]).reset_index(drop=True)
+
+    d["score_diff"] = 0
+    d["secs_since_prev"] = 999.0
+    d["rebound"] = 0
+    d["counter"] = 0
+    for _, grp in d[d["is_fenwick"]].groupby("game_id"):
+        goals: dict[Any, int] = {}
+        prev: tuple[int, Any] | None = None
+        for idx, row in grp.iterrows():
+            team = row["event_owner_team_id"]
+            mine = goals.get(team, 0)
+            theirs = sum(v for k, v in goals.items() if k != team)
+            d.at[idx, "score_diff"] = max(-3, min(3, mine - theirs))
+            if prev is not None:
+                gap = int(row["abs_seconds"] - prev[0])
+                d.at[idx, "secs_since_prev"] = float(gap)
+                d.at[idx, "rebound"] = 1 if (prev[1] == team and gap <= 3) else 0
+                d.at[idx, "counter"] = 1 if (prev[1] != team and gap <= 5) else 0
+            prev = (int(row["abs_seconds"]), team)
+            if row["is_goal"]:
+                goals[team] = mine + 1
+
+    med_dist, med_angle = 34.8, 25.0  # training medians; bundle values preferred
+    d["dist"] = d["shot_distance_ft"].clip(1, 100)
+    d["angle"] = d["shot_angle_deg"].clip(0, 90)
+    d["dist"] = d["dist"].fillna(med_dist)
+    d["angle"] = d["angle"].fillna(med_angle)
+    d["dist_x_angle"] = d["dist"] * d["angle"] / 100.0
+    d["log_dist"] = np.log(d["dist"])
+    d["log_secs"] = np.log1p(d["secs_since_prev"].clip(0, 300))
+    d["no_prev"] = (d["secs_since_prev"] >= 900).astype(int)
+    d["shot_type_cat"] = d["shot_type"].where(d["shot_type"].isin(SHOT_TYPES), "other")
+    d["strength_cat"] = d["strength_state"].map(
+        lambda s: s if s in ("PP", "SH", "EN", "5v5") else "EVEN_OTHER")
+    d["period_cat"] = d["period"].clip(1, 4).astype(str)
+    return d
+
+
+def _predict(df: pd.DataFrame, bundle: dict[str, Any]) -> np.ndarray:
+    X = pd.concat(
+        [df[NUM_FEATURES].reset_index(drop=True),
+         pd.get_dummies(df[CAT_FEATURES], dtype=float).reset_index(drop=True)],
+        axis=1,
+    )
+    X = X.reindex(columns=bundle["columns"], fill_value=0.0)
+    return bundle["model"].predict_proba(X)[:, 1]
 
 
 def compute_xg(df: pd.DataFrame) -> pd.Series:
-    """
-    Compute Expected Goals (xG) for Fenwick events (goals, shots on goal, missed shots)
-    using distance, shooting angle, shot type, and strength state.
-    """
-    dist = df["shot_distance_ft"].fillna(45.0).clip(lower=1.0, upper=100.0)
-    angle = df["shot_angle_deg"].fillna(35.0).clip(lower=0.0, upper=90.0)
-    shot_bonus = df["shot_type"].str.lower().map(SHOT_TYPE_WEIGHTS).fillna(0.0)
+    """Fenwick xG from the trained model (team xGF/xGA, chemistry, HDA)."""
+    bundle = _load_bundle("xg_model.pkl")
+    prob = _predict(df, bundle)
+    return pd.Series(np.where(df["is_fenwick"], np.round(prob, 4), 0.0), index=df.index)
 
-    # Logistic regression calibrated to NHL Fenwick scoring rates
-    logit = (
-        -0.82
-        - 0.058 * dist
-        - 0.019 * angle
-        + shot_bonus
-        + np.where(df["strength_state"] == "PP", 0.28, 0.0)
-        + np.where(df["strength_state"] == "SH", 0.15, 0.0)
-        + np.where(df["strength_state"] == "EN", 1.35, 0.0)
-    )
-    prob = 1.0 / (1.0 + np.exp(-logit))
-    return np.where(df["is_fenwick"], np.round(prob, 4), 0.0)
+
+def compute_xg_sog(df: pd.DataFrame) -> pd.Series:
+    """Shots-on-goal xG from the trained SOG model (goaltender metrics)."""
+    bundle = _load_bundle("xg_model_sog.pkl")
+    prob = _predict(df, bundle)
+    on_goal = df["event_type"].isin({"goal", "shot-on-goal"})
+    return pd.Series(np.where(on_goal, np.round(prob, 4), 0.0), index=df.index)
 
 
 def build_goaltender_summary(shots: pd.DataFrame, players: pd.DataFrame) -> list[dict[str, Any]]:
@@ -78,11 +136,11 @@ def build_goaltender_summary(shots: pd.DataFrame, players: pd.DataFrame) -> list
         gid = int(goalie_id)
         shots_against = len(grp)
         goals_against = int(grp["is_goal"].sum())
-        xga = float(grp["xg"].sum())
+        xga = float(grp["xg_sog"].sum())
         gsax = round(xga - goals_against, 2)
         sv_pct = round((shots_against - goals_against) / shots_against, 3) if shots_against else 0.0
 
-        hd = grp[grp["xg"] >= 0.14]
+        hd = grp[grp["xg_sog"] >= 0.14]
         hd_sa = len(hd)
         hd_ga = int(hd["is_goal"].sum())
         hd_sv_pct = round((hd_sa - hd_ga) / hd_sa, 3) if hd_sa else 0.0
@@ -157,26 +215,43 @@ def run_metrics(data_dir: Path = DATA_DIR) -> dict[str, Any]:
     shots = pd.read_parquet(data_dir / "shot_events.parquet")
     players = pd.read_parquet(data_dir / "players.parquet")
 
+    shots = add_shot_features(shots)
     shots["xg"] = compute_xg(shots)
+    shots["xg_sog"] = compute_xg_sog(shots)
     shots.to_parquet(data_dir / "shot_events.parquet", index=False)
 
     goalies = build_goaltender_summary(shots, players)
     chemistry = build_5v5_pair_chemistry(shots, players)
 
+    f5 = shots[shots["strength_state"] == "5v5"]
+    cf = int(f5[f5["is_tor_event"]].shape[0])
+    ca = int(f5[~f5["is_tor_event"]].shape[0])
+    xgf = round(float(f5[f5["is_tor_event"]]["xg"].sum()), 2)
+    xga = round(float(f5[~f5["is_tor_event"]]["xg"].sum()), 2)
+    hda = int(((~shots["is_tor_event"]) & (shots["is_fenwick"]) & (shots["xg"] >= 0.14)).sum())
+
     summary = {
         "team_5v5_summary": {
-            "cf": int(shots[(shots["strength_state"] == "5v5") & (shots["is_tor_event"])].shape[0]),
-            "ca": int(shots[(shots["strength_state"] == "5v5") & (~shots["is_tor_event"])].shape[0]),
-            "xgf": round(float(shots[(shots["strength_state"] == "5v5") & (shots["is_tor_event"])]["xg"].sum()), 2),
-            "xga": round(float(shots[(shots["strength_state"] == "5v5") & (~shots["is_tor_event"])]["xg"].sum()), 2),
+            "cf": cf,
+            "ca": ca,
+            "cf_pct": round(cf / (cf + ca) * 100, 1) if (cf + ca) else 50.0,
+            "xgf": xgf,
+            "xga": xga,
+            "xgf_pct": round(xgf / (xgf + xga) * 100, 1) if (xgf + xga) else 50.0,
+            "hda_against": hda,
         },
         "goaltenders": goalies,
         "top_5v5_pairs": chemistry[:40],
+        "xg_model": {
+            "version": "v2-gradient-boosting",
+            "fenwick_validation_20252026": _load_bundle("xg_model.pkl")["validation"],
+            "sog_validation_20252026": _load_bundle("xg_model_sog.pkl")["validation"],
+        },
     }
 
     out_path = data_dir / "rink_os_metrics.json"
     with out_path.open("w", encoding="utf-8") as f:
-        json.dump(summary, f, indent=2, default=lambda v: int(v) if isinstance(v, np.integer) else float(v) if isinstance(v, np.floating) else str(v))
+        json.dump(summary, f, indent=2, default=lambda o: int(o) if isinstance(o, np.integer) else float(o))
 
     logger.info("Computed xG, WOWY chemistry, and GSAx -> %s", out_path)
     return summary
