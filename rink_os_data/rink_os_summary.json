@@ -2,7 +2,7 @@
   "meta": {
     "team": "TOR",
     "season": "20262027",
-    "generated_at_utc": "2026-11-28T15:05:55.550235+00:00",
+    "generated_at_utc": "2026-11-28T16:47:05.607902+00:00",
     "source": "NHL standings/now + stats team summary"
   },
   "gp": 27,
@@ -71,88 +71,109 @@
       }
     },
     "team_war": {
-      "skaters": 2.42,
+      "skaters": 1.86,
       "goalies": -0.69,
-      "total_to_date": 1.73,
-      "projected_82": 7.5,
+      "total_to_date": 1.17,
+      "projected_82": 5.0,
       "games_played": 19,
-      "replacement_level_xg60": -0.171,
-      "alpha": 300.0
+      "replacement_level_xg60": -0.17,
+      "alpha": 300.0,
+      "stints": 100973,
+      "players": 785,
+      "scope": "league-wide"
+    },
+    "league_ranks": {
+      "xgf": 22,
+      "xgf_ord": "22nd",
+      "xga": 23,
+      "xga_ord": "23rd",
+      "cf_pct": 24,
+      "cf_pct_ord": "24th",
+      "xgf_pct": 24,
+      "xgf_pct_ord": "24th"
     },
     "impact_leaders": [
       {
         "player_id": 8477939,
         "name": "William Nylander",
+        "team": "TOR",
         "toi_min_5v5": 276.2,
-        "off_rapm": -0.083,
-        "def_rapm": 0.452,
-        "total_rapm": 0.369,
-        "war": 0.41
+        "off_rapm": -0.085,
+        "def_rapm": 0.414,
+        "total_rapm": 0.33,
+        "war": 0.38
       },
       {
         "player_id": 8475166,
         "name": "John Tavares",
-        "toi_min_5v5": 162.7,
-        "off_rapm": -0.028,
-        "def_rapm": 0.222,
-        "total_rapm": 0.194,
+        "team": "TOR",
+        "toi_min_5v5": 162.8,
+        "off_rapm": -0.005,
+        "def_rapm": 0.2,
+        "total_rapm": 0.195,
         "war": 0.16
       },
       {
         "player_id": 8475171,
         "name": "Oliver Ekman-Larsson",
-        "toi_min_5v5": 281.6,
-        "off_rapm": 0.219,
-        "def_rapm": -0.03,
-        "total_rapm": 0.189,
-        "war": 0.28
+        "team": "TOR",
+        "toi_min_5v5": 283.1,
+        "off_rapm": 0.216,
+        "def_rapm": -0.081,
+        "total_rapm": 0.134,
+        "war": 0.24
       },
       {
         "player_id": 8476853,
         "name": "Morgan Rielly",
-        "toi_min_5v5": 266.3,
-        "off_rapm": 0.017,
-        "def_rapm": 0.164,
-        "total_rapm": 0.181,
-        "war": 0.26
+        "team": "TOR",
+        "toi_min_5v5": 266.5,
+        "off_rapm": -0.009,
+        "def_rapm": 0.125,
+        "total_rapm": 0.116,
+        "war": 0.21
       },
       {
         "player_id": 8486067,
         "name": "Gavin McKenna",
-        "toi_min_5v5": 215.0,
-        "off_rapm": 0.04,
-        "def_rapm": 0.078,
-        "total_rapm": 0.118,
-        "war": 0.17
+        "team": "TOR",
+        "toi_min_5v5": 215.4,
+        "off_rapm": 0.035,
+        "def_rapm": 0.046,
+        "total_rapm": 0.081,
+        "war": 0.15
       }
     ],
     "impact_laggards": [
       {
         "player_id": 8476925,
         "name": "Colton Sissons",
-        "toi_min_5v5": 179.5,
-        "off_rapm": -0.057,
-        "def_rapm": -0.178,
-        "total_rapm": -0.235,
-        "war": -0.03
+        "team": "TOR",
+        "toi_min_5v5": 180.2,
+        "off_rapm": -0.073,
+        "def_rapm": -0.21,
+        "total_rapm": -0.283,
+        "war": -0.06
       },
       {
         "player_id": 8476927,
         "name": "Teddy Blueger",
-        "toi_min_5v5": 191.1,
-        "off_rapm": -0.291,
-        "def_rapm": 0.051,
-        "total_rapm": -0.24,
-        "war": -0.04
+        "team": "TOR",
+        "toi_min_5v5": 193.3,
+        "off_rapm": -0.305,
+        "def_rapm": -0.004,
+        "total_rapm": -0.309,
+        "war": -0.08
       },
       {
         "player_id": 8479772,
         "name": "Zack MacEwen",
-        "toi_min_5v5": 105.4,
-        "off_rapm": -0.125,
-        "def_rapm": -0.226,
-        "total_rapm": -0.351,
-        "war": -0.05
+        "team": "TOR",
+        "toi_min_5v5": 105.6,
+        "off_rapm": -0.134,
+        "def_rapm": -0.265,
+        "total_rapm": -0.399,
+        "war": -0.07
       }
     ]
   }
