@@ -2344,8 +2344,13 @@
                            ['82.28%', Number(s.pk_pct).toFixed(2) + '%']
                          ];           
         if (s.model) {
-          pairs.push(['54.5', s.model.xgf.toFixed(1)]);
-          pairs.push(['60.8', s.model.xga.toFixed(1)]);
+          if (s.model.league_ranks && s.model.league_ranks.xgf_ord) {
+            pairs.push(['54.5 xGF / 60.8 xGA', s.model.xgf.toFixed(1) + ' xGF (' + s.model.league_ranks.xgf_ord + ' NHL) / ' + s.model.xga.toFixed(1) + ' xGA (' + s.model.league_ranks.xga_ord + ' NHL)']);
+            pairs.push(['60.8 5v5 xGA', s.model.xga.toFixed(1) + ' 5v5 xGA (' + s.model.league_ranks.xga_ord + ' NHL)']);
+          } else {
+            pairs.push(['54.5', s.model.xgf.toFixed(1)]);
+            pairs.push(['60.8', s.model.xga.toFixed(1)]);
+          }
           pairs.push(['48.7%', s.model.cf_pct.toFixed(1) + '%']);
           pairs.push(['47.3%', s.model.xgf_pct.toFixed(1) + '%']);
           pairs.push(['188 HDA', s.model.hda_against + ' HDA']);
