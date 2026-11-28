@@ -317,6 +317,177 @@ def build_player_impact(
     return impact, {"replacement_level_xg60": round(replacement, 3), "alpha": RAPM_ALPHA}
 
 
+def build_league_table(lshots: pd.DataFrame) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """League-wide 5v5 team table from league shot events (xg already set)."""
+    game_teams: dict[Any, set] = {}
+    for gid, grp in lshots.groupby("game_id"):
+        game_teams[gid] = set(grp["event_team_abbrev"].dropna().unique())
+    lshots = lshots.copy()
+    lshots["opp_abbrev"] = [
+        next((t for t in game_teams.get(g) or [] if t != a), None)
+        for g, a in zip(lshots["game_id"], lshots["event_team_abbrev"])
+    ]
+    f5_all = lshots[lshots["strength_state"] == "5v5"]  # Corsi: all attempts
+    f5 = lshots[(lshots["strength_state"] == "5v5") & (lshots["is_fenwick"])]
+    rows: list[dict[str, Any]] = []
+    for team in sorted(game_teams and set().union(*game_teams.values())):
+        gp = sum(1 for s in game_teams.values() if team in s)
+        tf = f5[f5["event_team_abbrev"] == team]
+        ta = f5[f5["opp_abbrev"] == team]
+        cf = int((f5_all["event_team_abbrev"] == team).sum())
+        ca = int((f5_all["opp_abbrev"] == team).sum())
+        xgf, xga = float(tf["xg"].sum()), float(ta["xg"].sum())
+        gf = int(lshots[(lshots["event_team_abbrev"] == team) & (lshots["is_goal"])].shape[0])
+        ga = int(lshots[(lshots["opp_abbrev"] == team) & (lshots["is_goal"])].shape[0])
+        rows.append({
+            "team": team, "gp": gp, "cf": cf, "ca": ca,
+            "cf_pct": round(cf / (cf + ca) * 100, 1) if (cf + ca) else 50.0,
+            "xgf": round(xgf, 2), "xga": round(xga, 2),
+            "xgf_pct": round(xgf / (xgf + xga) * 100, 1) if (xgf + xga) else 50.0,
+            "gf": gf, "ga": ga,
+        })
+
+    def rank_of(key: str, reverse: bool) -> int:
+        ordered = sorted(rows, key=lambda r: r[key], reverse=reverse)
+        return next(i + 1 for i, r in enumerate(ordered) if r["team"] == "TOR")
+
+    def ordinal(n: int) -> str:
+        if 10 <= n % 100 <= 20:
+            suffix = "th"
+        else:
+            suffix = {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+        return f"{n}{suffix}"
+
+    ranks = {}
+    for key, rev in (("xgf", True), ("xga", False), ("cf_pct", True), ("xgf_pct", True)):
+        r = rank_of(key, rev)
+        ranks[key] = r
+        ranks[f"{key}_ord"] = ordinal(r)
+    return rows, ranks
+
+
+def build_league_rapm(
+    lshots: pd.DataFrame, lshifts: pd.DataFrame, lplayers: pd.DataFrame
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """League-wide RAPM at 5v5 (same method as build_player_impact, all teams)."""
+    pos_map = {row["player_id"]: row["position_code"] for _, row in lplayers.iterrows()}
+    name_map = {
+        row["player_id"]: f"{row['first_name']} {row['last_name']}"
+        for _, row in lplayers.iterrows()
+    }
+    team_of: dict[int, str] = (
+        lshifts.groupby("player_id")["team_abbrev"].agg(lambda s: s.mode().iloc[0]).to_dict()
+    )
+
+    sh = lshifts.copy()
+    sh["is_goalie"] = sh["player_id"].map(lambda p: pos_map.get(p) == "G")
+
+    # Sweep-line stint construction: apply shift starts/ends in time order
+    # per game-period and snapshot the on-ice skaters at each interval.
+    stints: list[dict[str, Any]] = []
+    for (gid, period), grp in sh.groupby(["game_id", "period"]):
+        starts: dict[int, list] = {}
+        ends: dict[int, list] = {}
+        for pid, ab, g, s0, s1 in zip(grp["player_id"], grp["team_abbrev"],
+                                      grp["is_goalie"], grp["start_seconds"], grp["end_seconds"]):
+            starts.setdefault(int(s0), []).append((pid, ab, g))
+            ends.setdefault(int(s1), []).append(pid)
+        times = sorted(set(starts) | set(ends))
+        on_ice: dict[int, tuple] = {}
+        for t0, t1 in zip(times[:-1], times[1:]):
+            for pid in ends.get(t0, []):
+                on_ice.pop(pid, None)
+            for pid, ab, g in starts.get(t0, []):
+                on_ice[pid] = (ab, g)
+            if t1 <= t0:
+                continue
+            sides: dict[str, list] = {}
+            for pid, (ab, g) in on_ice.items():
+                if not g:
+                    sides.setdefault(ab, []).append(pid)
+            if len(sides) != 2:
+                continue
+            (a_ab, a_sk), (b_ab, b_sk) = sorted(sides.items())
+            if len(a_sk) != 5 or len(b_sk) != 5:
+                continue
+            stints.append({"game_id": gid, "period": period, "t0": t0, "t1": t1,
+                           "dur": t1 - t0, "a_ab": a_ab, "a": tuple(sorted(a_sk)),
+                           "b_ab": b_ab, "b": tuple(sorted(b_sk)),
+                           "xg_a": 0.0, "xg_b": 0.0})
+    if not stints:
+        return [], {}
+
+    # Two-pointer assignment of 5v5 Fenwick xG to stints.
+    by_gp: dict[tuple[Any, Any], list[int]] = {}
+    for i, st in enumerate(stints):
+        by_gp.setdefault((st["game_id"], st["period"]), []).append(i)
+    f5 = lshots[(lshots["strength_state"] == "5v5") & (lshots["is_fenwick"])]
+    for (gid, period), sgrp in f5.groupby(["game_id", "period"]):
+        idxs = by_gp.get((gid, period), [])
+        if not idxs:
+            continue
+        j = 0
+        for _, s in sgrp.sort_values("period_seconds").iterrows():
+            t = s["period_seconds"]
+            while j + 1 < len(idxs) and stints[idxs[j + 1]]["t0"] <= t:
+                j += 1
+            st = stints[idxs[j]]
+            if st["t0"] <= t < st["t1"]:
+                if s["event_team_abbrev"] == st["a_ab"]:
+                    st["xg_a"] += float(s["xg"])
+                elif s["event_team_abbrev"] == st["b_ab"]:
+                    st["xg_b"] += float(s["xg"])
+
+    plist = sorted({p for st in stints for p in st["a"] + st["b"]})
+    pidx = {p: i for i, p in enumerate(plist)}
+    n = len(plist)
+    ri: list[int] = []
+    ci: list[int] = []
+    dv: list[float] = []
+    ys: list[float] = []
+    ws: list[float] = []
+    toi: dict[int, float] = {}
+    row = 0
+    for st in stints:
+        for p in st["a"] + st["b"]:
+            toi[p] = toi.get(p, 0.0) + st["dur"] / 60.0
+        for atk, dfn, xg in ((st["a"], st["b"], st["xg_a"]), (st["b"], st["a"], st["xg_b"])):
+            for p in atk:
+                ri.append(row); ci.append(pidx[p]); dv.append(1.0)
+            for p in dfn:
+                ri.append(row); ci.append(n + pidx[p]); dv.append(1.0)
+            ys.append(xg / (st["dur"] / 3600.0))
+            ws.append(st["dur"] / 60.0)
+            row += 1
+    X = sparse.coo_matrix((dv, (ri, ci)), shape=(row, 2 * n)).tocsr()
+    model = Ridge(alpha=RAPM_ALPHA)
+    model.fit(X, np.array(ys), sample_weight=np.array(ws))
+    off = model.coef_[:n]
+    dfn = model.coef_[n:]
+    totals = off + dfn
+    reg = [totals[i] for i, p in enumerate(plist) if toi.get(p, 0) >= 150]
+    replacement = float(np.quantile(reg, 0.15)) if reg else 0.0
+
+    impact: list[dict[str, Any]] = []
+    for i, p in enumerate(plist):
+        if pos_map.get(p) == "G":
+            continue
+        minutes = toi.get(p, 0.0)
+        impact.append({
+            "player_id": int(p),
+            "name": name_map.get(p, str(p)),
+            "team": team_of.get(p),
+            "toi_min_5v5": round(minutes, 1),
+            "off_rapm": round(float(off[i]), 3),
+            "def_rapm": round(float(dfn[i]), 3),
+            "total_rapm": round(float(totals[i]), 3),
+            "war": round(float((totals[i] - replacement) * (minutes / 60.0) / GOALS_PER_WIN), 2),
+        })
+    impact.sort(key=lambda d: d["total_rapm"], reverse=True)
+    return impact, {"replacement_level_xg60": round(replacement, 3), "alpha": RAPM_ALPHA,
+                    "stints": len(stints), "players": n}
+
+
 def run_metrics(data_dir: Path = DATA_DIR) -> dict[str, Any]:
     shots = pd.read_parquet(data_dir / "shot_events.parquet")
     players = pd.read_parquet(data_dir / "players.parquet")
@@ -329,7 +500,24 @@ def run_metrics(data_dir: Path = DATA_DIR) -> dict[str, Any]:
 
     goalies = build_goaltender_summary(shots, players)
     chemistry = build_5v5_pair_chemistry(shots, players)
+
+    league_table: list[dict[str, Any]] = []
+    league_ranks: dict[str, Any] = {}
+    league_impact: list[dict[str, Any]] = []
     impact, rapm_meta = build_player_impact(shots, shifts, players)
+    league_shots_path = data_dir / "league_shot_events.parquet"
+    if league_shots_path.exists():
+        lshots = pd.read_parquet(league_shots_path)
+        lshifts = pd.read_parquet(data_dir / "league_shifts.parquet")
+        lplayers = pd.read_parquet(data_dir / "league_players.parquet")
+        lshots = add_shot_features(lshots)
+        lshots["xg"] = compute_xg(lshots)
+        league_table, league_ranks = build_league_table(lshots)
+        league_impact, league_meta = build_league_rapm(lshots, lshifts, lplayers)
+        tor_impact = [p for p in league_impact if p["team"] == "TOR"]
+        if tor_impact:
+            impact = tor_impact
+            rapm_meta = {**league_meta, "scope": "league-wide"}
 
     gp_played = int(shifts["game_id"].nunique()) or 1
     skater_war = round(sum(p["war"] for p in impact), 2)
@@ -364,6 +552,9 @@ def run_metrics(data_dir: Path = DATA_DIR) -> dict[str, Any]:
         "top_5v5_pairs": chemistry[:40],
         "player_impact": impact,
         "team_war": team_war,
+        "league_table_5v5": league_table,
+        "league_ranks": league_ranks,
+        "league_impact_top25": league_impact[:25],
         "xg_model": {
             "version": "v2-gradient-boosting",
             "fenwick_validation_20252026": _load_bundle("xg_model.pkl")["validation"],
