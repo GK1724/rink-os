@@ -9,8 +9,8 @@ pulled live from the NHL APIs (standings + team summary reports):
   * goals for / against, GA per game, league GA rank
   * power play % and penalty kill %
 
-Model outputs (xG, GSAx, chemistry) are intentionally NOT included here;
-they belong to rink_os_metrics.json.
+Model outputs (xG, GSAx, CF%) are merged in from rink_os_metrics.json
+(xG model v2, validated) under the "model" key when that file exists.
 """
 
 from __future__ import annotations
@@ -61,6 +61,7 @@ def build_summary() -> dict[str, Any]:
 
     gp = tor.get("gamesPlayed", 0)
     ga = tor.get("goalAgainst", 0)
+    # League GA rank: 1 = fewest goals against in the NHL.
     ga_rank = 1 + sum(1 for s in standings if s.get("goalAgainst", 0) < ga)
 
     summary_report = get_json(
@@ -72,6 +73,25 @@ def build_summary() -> dict[str, Any]:
 
     pts_pct = tor.get("pointPctg", 0.0)
     div_seq = tor.get("divisionSequence", 0)
+
+    model = None
+    metrics_path = OUTPUT_PATH.parent / "rink_os_metrics.json"
+    if metrics_path.exists():
+        m = json.loads(metrics_path.read_text(encoding="utf-8"))
+        t = m.get("team_5v5_summary", {})
+        model = {
+            "cf_pct": t.get("cf_pct"),
+            "xgf": t.get("xgf"),
+            "xga": t.get("xga"),
+            "xgf_pct": t.get("xgf_pct"),
+            "hda_against": t.get("hda_against"),
+            "goaltenders": [
+                {"name": g["goalie_name"], "gsax": g["gsax"],
+                 "sv_pct": g["sv_pct"], "hd_sv_pct": g["hd_sv_pct"]}
+                for g in m.get("goaltenders", [])
+            ],
+            "xg_validation": m.get("xg_model", {}),
+        }
 
     return {
         "meta": {
@@ -102,6 +122,7 @@ def build_summary() -> dict[str, Any]:
         "streak": f"{tor.get('streakCode', '')}{tor.get('streakCount', '')}",
         "pp_pct": round(100 * (tor_stats.get("powerPlayPct") or 0), 2),
         "pk_pct": round(100 * (tor_stats.get("penaltyKillPct") or 0), 2),
+        "model": model,
     }
 
 
