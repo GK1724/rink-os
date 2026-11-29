@@ -2424,5 +2424,96 @@
   
 
             </script>
+<script>
+  /* RINK-OS live mode (upgrade #6) — polls rink_os_data/live.json, which a
+  GitHub Actions job refreshes every ~5 minutes during Leafs games
+  (score, clock, live xG from the v2 model, win probability, events). */
+  (function () {
+    var bench = document.getElementById('view-bench');
+    if (!bench) return;
+    var panel = document.createElement('div');
+    panel.id = 'rinkosLivePanel';
+    panel.className = 'glass-card rounded-2xl p-5';
+    panel.innerHTML = '<p class="text-xs font-mono text-slate-400">Live mode — checking for a game…</p>';
+    bench.insertBefore(panel, bench.firstChild);
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function stepPath(series, idx, maxY) {
+      var d = '';
+      series.forEach(function (pt, i) {
+        var x = 12 + (Math.min(pt[0], 3600) / 3600) * 396;
+        var y = 148 - (pt[idx] / maxY) * 132;
+        d += (i === 0 ? 'M' : ' H') + x.toFixed(1) + (i === 0 ? ',' + y.toFixed(1) : ' V' + y.toFixed(1));
+      });
+      return d;
+    }
+    function render(L) {
+      var updated = new Date(L.updated_utc).toLocaleTimeString('en-CA', { timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit' });
+      if (L.state === 'IDLE' || !L.matchup) {
+        var ng = L.next_game || {};
+        panel.innerHTML =
+          '<div class="flex items-center justify-between">' +
+          '<h3 class="text-sm font-bold text-white tracking-wide">LIVE BENCH — NO GAME TODAY</h3>' +
+          '<span class="text-[11px] font-mono text-slate-500">checked ' + updated + ' ET</span></div>' +
+          (ng.matchup ? '<p class="text-sm text-slate-300 mt-2">Next game: <strong class="text-white">' + esc(ng.matchup) + '</strong> — ' + esc(ng.label) + '</p>' : '') +
+          '<p class="text-xs text-slate-400 mt-1">This panel goes live automatically on game days: score, live xG race and win probability, refreshed about every 5 minutes.</p>';
+        return;
+      }
+      var tor = L.tor_home ? L.home : L.away;
+      var opp = L.tor_home ? L.away : L.home;
+      var live = L.state === 'LIVE';
+      var status = live
+      ? (L.in_intermission ? 'Intermission' : 'Period ' + L.period + (L.period_type === 'OT' ? ' (OT)' : '') + ' · ' + esc(L.clock) + ' left')
+        : (L.state === 'FINAL' ? 'Final' + (L.period_type === 'OT' ? ' (OT)' : '') : 'Pregame');
+      var wpPct = Math.round((L.wp_tor || 0) * 100);
+      var maxXg = Math.max(3, L.xg.tor, L.xg.opp);
+      var torPath = stepPath(L.xg_series, 1, maxXg);
+      var oppPath = stepPath(L.xg_series, 2, maxXg);
+      var events = (L.events || []).map(function (e) {
+        return '<li class="flex gap-2"><span class="font-mono text-slate-500 shrink-0">P' + e.period + ' ' + esc(e.clock) + '</span><span class="' + (e.type === 'goal' ? 'text-white font-semibold' : 'text-slate-300') + '">' + esc(e.text) + '</span></li>';
+      }).join('');
+      panel.innerHTML =
+        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+        '<h3 class="text-sm font-bold text-white tracking-wide">' +
+        (live ? '<span class="inline-block w-2 h-2 rounded-full bg-rose-500 animate-pulse mr-2"></span>LIVE — ' : (L.state === 'FINAL' ? 'FINAL — ' : 'PREGAME — ')) + esc(L.matchup) + '</h3>' +
+        '<span class="text-[11px] font-mono text-slate-500">updated ' + updated + ' ET</span></div>' +
+        '<div class="flex flex-wrap items-end gap-x-8 gap-y-2 mt-3">' +
+        '<p class="text-3xl font-mono font-bold text-white">' + tor.abbrev + ' ' + tor.score + ' — ' + opp.score + ' ' + opp.abbrev + '</p>' +
+        '<p class="text-sm font-mono text-slate-300">' + esc(status) + '</p>' +
+        '<p class="text-sm font-mono text-slate-300">Shots ' + tor.sog + ' — ' + opp.sog + '</p>' +
+        '<p class="text-sm font-mono text-slate-300">xG ' + L.xg.tor.toFixed(2) + ' — ' + L.xg.opp.toFixed(2) + '</p></div>' +
+        '<div class="mt-4"><div class="flex justify-between text-[11px] font-mono text-slate-400"><span>TOR win probability</span><span>' + wpPct + '%</span></div>' +
+        '<div class="h-2.5 rounded-full bg-rose-500/70 overflow-hidden mt-1"><div class="h-full bg-ice-400" style="width:' + wpPct + '%"></div></div></div>' +
+        '<div class="mt-4 bg-slate-950 border border-slate-800 rounded-xl p-3">' +
+        '<p class="text-[11px] font-mono text-slate-400 mb-1">EXPECTED GOALS RACE</p>' +
+        '<svg viewBox="0 0 420 160" class="w-full h-auto">' +
+        '<line x1="12" y1="148" x2="408" y2="148" stroke="#334155" stroke-width="1"/>' +
+        '<path d="' + oppPath + '" fill="none" stroke="#F87171" stroke-width="2"/>' +
+        '<path d="' + torPath + '" fill="none" stroke="#60A5FA" stroke-width="2"/>' +
+        '<text x="408" y="14" text-anchor="end" fill="#60A5FA" font-size="10" font-family="monospace">TOR ' + L.xg.tor.toFixed(2) + '</text>' +
+        '<text x="408" y="28" text-anchor="end" fill="#F87171" font-size="10" font-family="monospace">' + opp.abbrev + ' ' + L.xg.opp.toFixed(2) + '</text>' +
+        '</svg></div>' +
+        (events ? '<ul class="mt-4 space-y-1.5 text-xs">' + events + '</ul>' : '');
+      if (live) {
+        var tab = document.getElementById('tab-bench');
+        if (tab && !document.getElementById('liveTabBadge')) {
+          var b = document.createElement('span');
+          b.id = 'liveTabBadge';
+          b.className = 'ml-1 text-rose-400 font-bold';
+          b.textContent = '● LIVE';
+          tab.appendChild(b);
+        }
+      }
+    }
+    function tick() {
+      fetch('rink_os_data/live.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('live ' + r.status); return r.json(); })
+      .then(render)
+      .catch(function () { /* live feed not published yet: keep placeholder */ });
+    }
+    tick();
+    setInterval(tick, 60000);
+    
+  })();
+</script>
 </body>
 </html>
