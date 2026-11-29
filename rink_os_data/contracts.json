@@ -1,0 +1,248 @@
+{
+  "as_of": "2026-11-29",
+  "note": "Cap hits, expiry years and clauses as listed by PuckPedia for 2026-27. Refresh when contracts change (trades, signings, extensions).",
+  "players": {
+    "blankenburg": {
+      "cap": 1400000,
+      "clause": "",
+      "exp": "2027",
+      "expiry_status": "UFA",
+      "name": "Nick Blankenburg",
+      "status": "ACTIVE"
+    },
+    "blueger": {
+      "cap": 2500000,
+      "clause": "",
+      "exp": "2028",
+      "expiry_status": "UFA",
+      "name": "Teddy Blueger",
+      "status": "ACTIVE"
+    },
+    "bobrovsky": {
+      "cap": 7000000,
+      "clause": "NMC",
+      "exp": "2029",
+      "expiry_status": "UFA",
+      "name": "Sergei Bobrovsky",
+      "status": "ACTIVE"
+    },
+    "cowan": {
+      "cap": 900000,
+      "clause": "",
+      "exp": "2028",
+      "expiry_status": "RFA",
+      "name": "Easton Cowan",
+      "status": "ACTIVE"
+    },
+    "domi": {
+      "cap": 3750000,
+      "clause": "M-NTC",
+      "exp": "2028",
+      "expiry_status": "UFA",
+      "name": "Max Domi",
+      "status": "LTIR"
+    },
+    "duhaime": {
+      "cap": 2600000,
+      "clause": "NTC",
+      "exp": "2029",
+      "expiry_status": "UFA",
+      "name": "Brandon Duhaime",
+      "status": "ACTIVE"
+    },
+    "joshua": {
+      "cap": 3250000,
+      "clause": "M-NTC",
+      "exp": "2028",
+      "expiry_status": "UFA",
+      "name": "Dakota Joshua",
+      "status": "ACTIVE"
+    },
+    "macewen": {
+      "cap": 875000,
+      "clause": "",
+      "exp": "2028",
+      "expiry_status": "UFA",
+      "name": "Zack MacEwen",
+      "status": "ACTIVE"
+    },
+    "marchenko": {
+      "cap": 3850000,
+      "clause": "",
+      "exp": "2033",
+      "expiry_status": "UFA",
+      "name": "Kirill Marchenko",
+      "status": "ACTIVE"
+    },
+    "matthews": {
+      "cap": 13250000,
+      "clause": "NMC",
+      "exp": "2028",
+      "expiry_status": "UFA",
+      "name": "Auston Matthews",
+      "status": "ACTIVE"
+    },
+    "mccabe": {
+      "cap": 4513102,
+      "clause": "NTC",
+      "exp": "2030",
+      "expiry_status": "UFA",
+      "name": "Jake McCabe",
+      "status": "ACTIVE"
+    },
+    "mckenna": {
+      "cap": 1075000,
+      "clause": "",
+      "exp": "2029",
+      "expiry_status": "RFA",
+      "name": "Gavin McKenna",
+      "status": "ACTIVE"
+    },
+    "merzlikins": {
+      "cap": 4428000,
+      "clause": "M-NTC",
+      "exp": "2027",
+      "expiry_status": "UFA",
+      "name": "Elvis Merzlikins",
+      "status": "LTIR"
+    },
+    "nylander": {
+      "cap": 11500000,
+      "clause": "NMC",
+      "exp": "2032",
+      "expiry_status": "UFA",
+      "name": "William Nylander",
+      "status": "ACTIVE"
+    },
+    "oel": {
+      "cap": 3500000,
+      "clause": "M-NTC",
+      "exp": "2028",
+      "expiry_status": "UFA",
+      "name": "Oliver Ekman-Larsson",
+      "status": "ACTIVE"
+    },
+    "paul": {
+      "cap": 3150000,
+      "clause": "M-NTC",
+      "exp": "2029",
+      "expiry_status": "UFA",
+      "name": "Nick Paul",
+      "status": "ACTIVE"
+    },
+    "raddysh": {
+      "cap": 8500000,
+      "clause": "NMC",
+      "exp": "2034",
+      "expiry_status": "UFA",
+      "name": "Darren Raddysh",
+      "status": "ACTIVE"
+    },
+    "raty": {
+      "cap": 850000,
+      "clause": "",
+      "exp": "2027",
+      "expiry_status": "RFA",
+      "name": "Aatu R\u00e4ty",
+      "status": "ACTIVE"
+    },
+    "rielly": {
+      "cap": 7500000,
+      "clause": "NMC",
+      "exp": "2030",
+      "expiry_status": "UFA",
+      "name": "Morgan Rielly",
+      "status": "ACTIVE"
+    },
+    "roslovic": {
+      "cap": 4000000,
+      "clause": "",
+      "exp": "2028",
+      "expiry_status": "UFA",
+      "name": "Jack Roslovic",
+      "status": "ACTIVE"
+    },
+    "sissons": {
+      "cap": 4250000,
+      "clause": "M-NTC",
+      "exp": "2028",
+      "expiry_status": "UFA",
+      "name": "Colton Sissons",
+      "status": "ACTIVE"
+    },
+    "stecher": {
+      "cap": 1350000,
+      "clause": "",
+      "exp": "2028",
+      "expiry_status": "UFA",
+      "name": "Troy Stecher",
+      "status": "ACTIVE"
+    },
+    "stolarz": {
+      "cap": 3750000,
+      "clause": "M-NTC",
+      "exp": "2030",
+      "expiry_status": "UFA",
+      "name": "Anthony Stolarz",
+      "status": "ACTIVE"
+    },
+    "tanev": {
+      "cap": 4500000,
+      "clause": "NMC",
+      "exp": "2030",
+      "expiry_status": "UFA",
+      "name": "Chris Tanev",
+      "status": "ACTIVE"
+    },
+    "tavares": {
+      "cap": 4389280,
+      "clause": "NMC",
+      "exp": "2029",
+      "expiry_status": "UFA",
+      "name": "John Tavares",
+      "status": "ACTIVE"
+    },
+    "wood": {
+      "cap": 2500000,
+      "clause": "M-NTC",
+      "exp": "2029",
+      "expiry_status": "UFA",
+      "name": "Miles Wood",
+      "status": "LTIR"
+    }
+  },
+  "season": "2026-27",
+  "source": "PuckPedia \u2014 puckpedia.com/team/toronto-maple-leafs and player pages",
+  "trade_targets": {
+    "andersson": {
+      "cap": 8500000,
+      "clause": "NTC",
+      "name": "Rasmus Andersson",
+      "team": "VGK"
+    },
+    "bjugstad": {
+      "cap": 1750000,
+      "clause": "",
+      "name": "Nick Bjugstad",
+      "team": "WPG"
+    },
+    "carrier": {
+      "cap": 3750000,
+      "clause": "",
+      "name": "Alexandre Carrier",
+      "team": "MTL"
+    },
+    "larsson": {
+      "cap": 5250000,
+      "clause": "NTC",
+      "name": "Adam Larsson",
+      "team": "SEA"
+    },
+    "pettersson": {
+      "cap": 5500000,
+      "clause": "NMC",
+      "name": "Marcus Pettersson",
+      "team": "NYR"
+    }
+  }
+}
