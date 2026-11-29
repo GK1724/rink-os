@@ -2168,7 +2168,8 @@
         simulatedTrades.push({ id: target.id, name: target.name, pos: target.pos, cap: effCap, war: target.war });
         renderCapSimulator();
       }
-      document.getElementById('tradeToastMsg').textContent = `✓ Added ${target.name} (${fmtMoney(effCap)}) to Cap Sim`;
+      const clauseNote = target.clause && target.clause !== 'None' ? ` — ${target.clause}: player must waive to complete this trade` : '';
+      document.getElementById('tradeToastMsg').textContent = `✓ Added ${target.name} (${fmtMoney(effCap)}) to Cap Sim${clauseNote}`;
     }
 
     function renderTradeFinder() {
