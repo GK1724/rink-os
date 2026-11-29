@@ -222,7 +222,7 @@
       "ca": 95,
       "cf_pct": 47.5,
       "xgf": 3.77,
-      "xga": 4.7,
+      "xga": 4.71,
       "xgf_pct": 44.5
     },
     {
@@ -522,7 +522,7 @@
       "toi_min_5v5": 293.2,
       "off_rapm": -0.089,
       "def_rapm": 0.366,
-      "total_rapm": 0.277,
+      "total_rapm": 0.276,
       "war": 0.37
     },
     {
@@ -742,7 +742,7 @@
       "toi_min_5v5": 193.9,
       "off_rapm": -0.113,
       "def_rapm": -0.129,
-      "total_rapm": -0.242,
+      "total_rapm": -0.243,
       "war": -0.03
     },
     {
@@ -796,7 +796,7 @@
       "ca": 1241,
       "cf_pct": 51.0,
       "xgf": 55.7,
-      "xga": 63.0,
+      "xga": 63.07,
       "xgf_pct": 46.9,
       "gf": 103,
       "ga": 105
@@ -879,7 +879,7 @@
       "cf": 1295,
       "ca": 1200,
       "cf_pct": 51.9,
-      "xgf": 56.27,
+      "xgf": 56.26,
       "xga": 49.99,
       "xgf_pct": 53.0,
       "gf": 107,
@@ -939,7 +939,7 @@
       "cf": 1060,
       "ca": 1112,
       "cf_pct": 48.8,
-      "xgf": 44.41,
+      "xgf": 44.49,
       "xga": 44.8,
       "xgf_pct": 49.8,
       "gf": 70,
@@ -1012,7 +1012,7 @@
       "ca": 1154,
       "cf_pct": 49.0,
       "xgf": 54.78,
-      "xga": 50.13,
+      "xga": 50.12,
       "xgf_pct": 52.2,
       "gf": 72,
       "ga": 70
@@ -1023,7 +1023,7 @@
       "cf": 1215,
       "ca": 1151,
       "cf_pct": 51.4,
-      "xgf": 57.85,
+      "xgf": 57.84,
       "xga": 48.83,
       "xgf_pct": 54.2,
       "gf": 93,
@@ -1221,9 +1221,19 @@
       "team": "ANA",
       "toi_min_5v5": 118.0,
       "off_rapm": 0.124,
-      "def_rapm": 0.373,
-      "total_rapm": 0.497,
+      "def_rapm": 0.372,
+      "total_rapm": 0.496,
       "war": 0.22
+    },
+    {
+      "player_id": 8483490,
+      "name": "Pavel Mintyukov",
+      "team": "ANA",
+      "toi_min_5v5": 309.6,
+      "off_rapm": 0.203,
+      "def_rapm": 0.26,
+      "total_rapm": 0.463,
+      "war": 0.55
     },
     {
       "player_id": 8475279,
@@ -1236,21 +1246,11 @@
       "war": 0.6
     },
     {
-      "player_id": 8483490,
-      "name": "Pavel Mintyukov",
-      "team": "ANA",
-      "toi_min_5v5": 309.6,
-      "off_rapm": 0.203,
-      "def_rapm": 0.254,
-      "total_rapm": 0.458,
-      "war": 0.55
-    },
-    {
       "player_id": 8480800,
       "name": "Quinn Hughes",
       "team": "MIN",
       "toi_min_5v5": 365.9,
-      "off_rapm": 0.39,
+      "off_rapm": 0.389,
       "def_rapm": 0.051,
       "total_rapm": 0.441,
       "war": 0.63
@@ -1262,7 +1262,7 @@
       "toi_min_5v5": 312.5,
       "off_rapm": 0.107,
       "def_rapm": 0.33,
-      "total_rapm": 0.438,
+      "total_rapm": 0.437,
       "war": 0.54
     },
     {
@@ -1292,7 +1292,7 @@
       "toi_min_5v5": 277.3,
       "off_rapm": 0.295,
       "def_rapm": 0.097,
-      "total_rapm": 0.393,
+      "total_rapm": 0.392,
       "war": 0.44
     },
     {
@@ -1362,7 +1362,7 @@
       "toi_min_5v5": 380.7,
       "off_rapm": 0.326,
       "def_rapm": 0.006,
-      "total_rapm": 0.333,
+      "total_rapm": 0.332,
       "war": 0.54
     },
     {
@@ -1370,7 +1370,7 @@
       "name": "Justin Sourdif",
       "team": "WSH",
       "toi_min_5v5": 189.1,
-      "off_rapm": 0.453,
+      "off_rapm": 0.452,
       "def_rapm": -0.122,
       "total_rapm": 0.33,
       "war": 0.27

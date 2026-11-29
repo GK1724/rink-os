@@ -2,7 +2,7 @@
   "meta": {
     "team": "TOR",
     "season": "20262027",
-    "generated_at_utc": "2026-11-29T14:22:21.602657+00:00",
+    "generated_at_utc": "2026-11-29T18:58:58.754683+00:00",
     "source": "NHL standings/now + stats team summary"
   },
   "gp": 28,
@@ -136,7 +136,7 @@
         "toi_min_5v5": 293.2,
         "off_rapm": -0.089,
         "def_rapm": 0.366,
-        "total_rapm": 0.277,
+        "total_rapm": 0.276,
         "war": 0.37
       },
       {
@@ -188,7 +188,7 @@
         "toi_min_5v5": 193.9,
         "off_rapm": -0.113,
         "def_rapm": -0.129,
-        "total_rapm": -0.242,
+        "total_rapm": -0.243,
         "war": -0.03
       },
       {
