@@ -93,6 +93,12 @@ def build_summary() -> dict[str, Any]:
             "xg_validation": m.get("xg_model", {}),
             "team_war": m.get("team_war", {}),
             "league_ranks": m.get("league_ranks", {}),
+            "roster_war": {
+                **{p["name"]: p["war"] for p in m.get("player_impact", [])},
+                **{g["goalie_name"]: round(g["gsax"] / 6.0, 2)
+                   for g in m.get("goaltenders", [])},
+            },
+            "trade_war": m.get("trade_target_war", {}),
             "impact_leaders": [p for p in m.get("player_impact", []) if p["toi_min_5v5"] >= 100][:5],
             "impact_laggards": [p for p in m.get("player_impact", []) if p["toi_min_5v5"] >= 100][-3:],
         }

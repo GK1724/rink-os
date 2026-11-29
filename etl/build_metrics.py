@@ -519,6 +519,11 @@ def run_metrics(data_dir: Path = DATA_DIR) -> dict[str, Any]:
             impact = tor_impact
             rapm_meta = {**league_meta, "scope": "league-wide"}
 
+    trade_watch = {"Rasmus Andersson", "Adam Larsson", "Marcus Pettersson",
+                   "Alexandre Carrier", "Nick Bjugstad"}
+    trade_target_war = {p["name"]: p["war"] for p in league_impact
+                        if p["name"] in trade_watch}
+
     gp_played = int(shifts["game_id"].nunique()) or 1
     skater_war = round(sum(p["war"] for p in impact), 2)
     goalie_war = round(sum(g["gsax"] for g in goalies) / GOALS_PER_WIN, 2)
@@ -555,6 +560,7 @@ def run_metrics(data_dir: Path = DATA_DIR) -> dict[str, Any]:
         "league_table_5v5": league_table,
         "league_ranks": league_ranks,
         "league_impact_top25": league_impact[:25],
+        "trade_target_war": trade_target_war,
         "xg_model": {
             "version": "v2-gradient-boosting",
             "fenwick_validation_20252026": _load_bundle("xg_model.pkl")["validation"],
