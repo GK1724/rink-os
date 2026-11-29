@@ -2361,6 +2361,60 @@
           });
         }
          applyPairs(pairs);
+        // Upgrade #5: real WAR (RAPM/GSAx) + real contracts (PuckPedia) in the cap simulator.
+        applyPairs([['Proj WAR', 'WAR (RAPM)'], ['Anthony Stolarz ($2.50M)', 'Anthony Stolarz ($3.75M)']]);
+        try {
+          if (s.model && typeof capRosterState !== 'undefined' && typeof renderCapSimulator === 'function') {
+            var warBySurname = {};
+            Object.keys(s.model.roster_war || {}).forEach(function (nm) {
+              var clean = nm.normalize('NFD').replace(/[̀-ͯ]/g, '');
+              warBySurname[clean.split(' ').pop().toLowerCase()] = s.model.roster_war[nm];
+            });
+            var surnameOf = function (nm) {
+              var clean = nm.replace(/\s*\([^)]*\)/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '');
+              return clean.trim().split(/\s+/).pop().toLowerCase();
+            };
+            [initialCapRoster, capRosterState].forEach(function (roster) {
+              roster.forEach(function (p) {
+                if (p.id === 'deadcap') return;
+                var w = warBySurname[surnameOf(p.name)];
+                p.war = (typeof w === 'number') ? w : 0.0;
+              });
+            });
+            if (typeof tradePool !== 'undefined' && s.model.trade_war) {
+              tradePool.forEach(function (t) {
+                if (typeof s.model.trade_war[t.name] === 'number') t.war = s.model.trade_war[t.name];
+              });
+            }
+            renderCapSimulator();
+            if (typeof renderTradeFinder === 'function') renderTradeFinder();
+          }
+        } catch (e) { /* cap wiring is best-effort */ }
+        fetch('rink_os_data/contracts.json', { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('contracts ' + r.status); return r.json(); })
+          .then(function (ct) {
+            if (typeof capRosterState === 'undefined') return;
+            [initialCapRoster, capRosterState].forEach(function (roster) {
+              roster.forEach(function (p) {
+                var cp = ct.players && ct.players[p.id];
+                if (!cp) return;
+                p.cap = cp.cap; p.exp = cp.exp; p.clause = cp.clause || '';
+                if (cp.status) p.status = cp.status;
+              });
+            });
+            if (typeof tradePool !== 'undefined' && ct.trade_targets) {
+              tradePool.forEach(function (t) {
+                var cp = ct.trade_targets[t.id];
+                if (!cp) return;
+                t.fullCap = cp.cap;
+                t.clause = cp.clause ? cp.clause : 'None';
+                if (cp.team) t.team = cp.team;
+              });
+            }
+            if (typeof renderCapSimulator === 'function') renderCapSimulator();
+            if (typeof renderTradeFinder === 'function') renderTradeFinder();
+          })
+          .catch(function () { /* contracts unavailable: keep built-in values */ });
 
            
          })
