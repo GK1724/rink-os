@@ -1,0 +1,44 @@
+name: RINK-OS Live Game Feed
+
+on:
+  schedule:
+    # Every 5 minutes during plausible game hours (16:00-09:00 UTC covers
+    # matinees through West Coast games, Toronto time). The script exits
+    # in seconds when no Leafs game is live, pregame, or just finished.
+    - cron: "*/5 16-23,0-9 * * *"
+  workflow_dispatch: # Allows manual trigger from GitHub Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rink-os-live
+  cancel-in-progress: false
+
+jobs:
+  live-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Poll live game and rebuild live.json
+        run: python etl/live_feed.py
+
+      - name: Commit live.json if it changed
+        run: |
+          git config user.name "RINK-OS Bot"
+          git config user.email "actions@github.com"
+          git add rink_os_data/live.json
+          git diff --staged --quiet || git commit -m "chore(data): live game feed update"
+          git pull --rebase || true
+          git push
