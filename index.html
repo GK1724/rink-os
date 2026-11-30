@@ -2817,5 +2817,91 @@
       .catch(function () { /* no validation file yet: show nothing */ });
   })();
 </script>
+<script>
+  /* RINK-OS upgrade #10 — Model Scorecard. Publishes the nightly backtest
+     (rink_os_data/backtest.json) on the Playoffs/Trajectory view: win-
+     probability holdout scores and calibration, xG model calibration, and
+     empirical goalie-pull outcomes. */
+  (function () {
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function f3(v) { return v == null ? '—' : Number(v).toFixed(3); }
+    function f4(v) { return v == null ? '—' : Number(v).toFixed(4); }
+    function pct(v) { return v == null ? '—' : (v * 100).toFixed(1) + '%'; }
+    fetch('rink_os_data/backtest.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('backtest ' + r.status); return r.json(); })
+      .then(function (b) {
+        var view = document.getElementById('view-playoffs');
+        if (!view || b.error) return;
+        var h = b.wp_holdout || {}, oos = b.wp_production_oos || {};
+        var cp = h.checkpoints || {};
+        function cpRow(label, c) {
+          if (!c) return '';
+          return '<tr class="hover:bg-slate-900/70"><td class="py-2 px-2.5 font-sans font-bold text-white">' + label + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-300">' + c.n + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-200">' + f4(c.brier) + '</td>' +
+            '<td class="py-2 px-2.5 text-right text-slate-200">' + f4(c.logloss) + '</td></tr>';
+        }
+        var calibRows = (h.calibration_end_p2 || []).map(function (r) {
+          return '<tr class="hover:bg-slate-900/70"><td class="py-2 px-2.5 text-slate-300">' + esc(r.bucket) + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-300">' + r.n + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-200">' + pct(r.predicted) + '</td>' +
+            '<td class="py-2 px-2.5 text-right font-bold text-white">' + pct(r.actual) + '</td></tr>';
+        }).join('');
+        function xgRow(label, x) {
+          if (!x) return '';
+          return '<tr class="hover:bg-slate-900/70"><td class="py-2 px-2.5 font-sans font-bold text-white">' + label + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-300">' + x.n.toLocaleString() + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-200">' + x.pred_goals + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-200">' + x.actual_goals + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-200">' + f4(x.logloss) + '</td>' +
+            '<td class="py-2 px-2.5 text-right text-slate-200">' + f3(x.auc) + '</td></tr>';
+        }
+        var bandRows = ((b.xg_sog || {}).bands || []).map(function (r) {
+          return '<tr class="hover:bg-slate-900/70"><td class="py-2 px-2.5 text-slate-300">' + esc(r.band) + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-300">' + r.n.toLocaleString() + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-200">' + pct(r.predicted) + '</td>' +
+            '<td class="py-2 px-2.5 text-right font-bold text-white">' + pct(r.actual) + '</td></tr>';
+        }).join('');
+        var oosP2 = (oos.checkpoints || {}).end_p2 || {};
+        var oosLine = oosP2.n > 0
+          ? 'Production model out-of-sample: ' + oosP2.n + ' games since Nov 29 — Brier ' + f4(oosP2.brier) + ' at end of P2.'
+          : 'Production model out-of-sample tracking started Nov 30 — no games graded yet.';
+        var po = b.pull_outcomes || {};
+        var pullLine = po.games
+          ? 'Goalie pulls, reality check: in ' + po.games + ' games where a team trailed by 1 late and pulled, the trailing team tied it ' +
+            pct(po.tied_pct) + ' of the time and gave up ' + po.en_per_game + ' empty-net goals per game.'
+          : '';
+        var section = document.createElement('div');
+        section.className = 'glass-card rounded-2xl p-5';
+        section.innerHTML =
+          '<div class="flex items-center justify-between mb-3"><div>' +
+          '<h2 class="text-base font-bold text-white">Model Scorecard — Backtested</h2>' +
+          '<p class="text-xs text-slate-400">Every model on this page, graded against what actually happened. Recomputed nightly on ' + (b.games_in_sample || 0) + ' league games.</p></div>' +
+          '<span class="px-2 py-0.5 rounded bg-ice-400/10 text-ice-400 border border-ice-400/30 font-mono text-[11px]">Upgrade #10</span></div>' +
+          '<div class="grid grid-cols-1 xl:grid-cols-2 gap-5">' +
+          '<div><p class="text-xs font-bold text-slate-300 mb-2">Win probability — chronological holdout (refit on ' + (h.train_games || 0) + ' games, graded on ' + (h.test_games || 0) + ' later games; lower is better)</p>' +
+          '<table class="w-full text-xs font-mono tabular-nums"><thead><tr class="border-b border-slate-800 text-slate-400 text-left">' +
+          '<th class="py-2 px-2.5">Checkpoint</th><th class="py-2 px-2 text-right">Games</th><th class="py-2 px-2 text-right">Brier</th><th class="py-2 px-2.5 text-right">Log loss</th></tr></thead>' +
+          '<tbody>' + cpRow('Puck drop', cp.puck_drop) + cpRow('End of P1', cp.end_p1) + cpRow('End of P2', cp.end_p2) + cpRow('5:00 left', cp.last_5min) + '</tbody></table>' +
+          '<p class="text-[11px] text-slate-500 mt-2">' + esc(oosLine) + '</p></div>' +
+          '<div><p class="text-xs font-bold text-slate-300 mb-2">Win probability calibration at end of P2 (predicted vs actual home win rate)</p>' +
+          '<table class="w-full text-xs font-mono tabular-nums"><thead><tr class="border-b border-slate-800 text-slate-400 text-left">' +
+          '<th class="py-2 px-2.5">Predicted</th><th class="py-2 px-2 text-right">Games</th><th class="py-2 px-2 text-right">Model</th><th class="py-2 px-2.5 text-right">Actual</th></tr></thead>' +
+          '<tbody>' + calibRows + '</tbody></table></div></div>' +
+          '<div class="grid grid-cols-1 xl:grid-cols-2 gap-5 mt-5">' +
+          '<div><p class="text-xs font-bold text-slate-300 mb-2">xG models on 2026-27 shots (trained on 2023-25, so this is out-of-sample)</p>' +
+          '<table class="w-full text-xs font-mono tabular-nums"><thead><tr class="border-b border-slate-800 text-slate-400 text-left">' +
+          '<th class="py-2 px-2.5">Model</th><th class="py-2 px-2 text-right">Shots</th><th class="py-2 px-2 text-right">Pred. goals</th><th class="py-2 px-2 text-right">Actual</th><th class="py-2 px-2 text-right">Log loss</th><th class="py-2 px-2.5 text-right">AUC</th></tr></thead>' +
+          '<tbody>' + xgRow('Fenwick (team xG)', b.xg_fenwick) + xgRow('Shots on goal (goalies)', b.xg_sog) + '</tbody></table>' +
+          '<p class="text-[11px] text-slate-500 mt-2">' + esc(pullLine) + '</p></div>' +
+          '<div><p class="text-xs font-bold text-slate-300 mb-2">Goalie xG calibration by band (predicted vs actual goal rate)</p>' +
+          '<table class="w-full text-xs font-mono tabular-nums"><thead><tr class="border-b border-slate-800 text-slate-400 text-left">' +
+          '<th class="py-2 px-2.5">xG band</th><th class="py-2 px-2 text-right">Shots</th><th class="py-2 px-2 text-right">Model</th><th class="py-2 px-2.5 text-right">Actual</th></tr></thead>' +
+          '<tbody>' + bandRows + '</tbody></table></div></div>';
+        view.appendChild(section);
+      })
+      .catch(function () { /* no backtest file yet: show nothing */ });
+  })();
+</script>
 </body>
 </html>
