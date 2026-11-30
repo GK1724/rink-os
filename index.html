@@ -2903,5 +2903,49 @@
       .catch(function () { /* no backtest file yet: show nothing */ });
   })();
 </script>
+<script>
+  /* RINK-OS — "last updated" freshness bar. Sits at the top of <main> on
+     every view: when the nightly data was generated, plus the stamp dates
+     of the two manual files (contracts, prospects). */
+  (function () {
+    function fmtET(iso) {
+      var d = new Date(iso);
+      if (isNaN(d)) return null;
+      return d.toLocaleString('en-CA', {
+        timeZone: 'America/Toronto', month: 'short', day: 'numeric', year: 'numeric',
+        hour: 'numeric', minute: '2-digit', hour12: true
+      }) + ' ET';
+    }
+    function fmtDay(isoDay) {
+      var d = new Date(isoDay + 'T12:00:00Z');
+      if (isNaN(d)) return isoDay;
+      return d.toLocaleDateString('en-CA', { timeZone: 'America/Toronto', month: 'short', day: 'numeric', year: 'numeric' });
+    }
+    function get(url) {
+      return fetch(url, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    }
+    Promise.all([
+      get('rink_os_data/rink_os_summary.json'),
+      get('rink_os_data/contracts.json'),
+      get('rink_os_data/prospects.json')
+    ]).then(function (res) {
+      var main = document.querySelector('main');
+      if (!main) return;
+      var summary = res[0], contracts = res[1], prospects = res[2];
+      var parts = [];
+      var gen = summary && summary.meta && summary.meta.generated_at_utc;
+      if (gen) parts.push('Data updated ' + fmtET(gen));
+      parts.push('nightly refresh 6:00 AM ET');
+      if (contracts && contracts.as_of) parts.push('contracts as of ' + fmtDay(contracts.as_of));
+      if (prospects && prospects.as_of) parts.push('prospects as of ' + fmtDay(prospects.as_of));
+      var bar = document.createElement('div');
+      bar.id = 'rinkosFreshness';
+      bar.className = 'max-w-[1640px] mx-auto px-4 sm:px-6 pt-3';
+      bar.innerHTML = '<div class="rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 font-mono text-[11px] tabular-nums text-slate-400">' +
+        '<span class="text-ice-400 font-bold">LAST UPDATED</span> · ' + parts.join(' · ') + '</div>';
+      main.insertBefore(bar, main.firstChild);
+    });
+  })();
+</script>
 </body>
 </html>
