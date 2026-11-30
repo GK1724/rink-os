@@ -2,7 +2,7 @@
   "meta": {
     "team": "TOR",
     "season": "20262027",
-    "generated_at_utc": "2026-11-29T18:58:58.754683+00:00",
+    "generated_at_utc": "2026-11-30T13:58:43.940473+00:00",
     "source": "NHL standings/now + stats team summary"
   },
   "gp": 28,
@@ -76,10 +76,10 @@
       "total_to_date": 1.57,
       "projected_82": 6.4,
       "games_played": 20,
-      "replacement_level_xg60": -0.18,
+      "replacement_level_xg60": -0.179,
       "alpha": 300.0,
-      "stints": 105538,
-      "players": 787,
+      "stints": 106215,
+      "players": 788,
       "scope": "league-wide"
     },
     "league_ranks": {
@@ -128,6 +128,63 @@
       "Rasmus Andersson": 0.16,
       "Alexandre Carrier": -0.06
     },
+    "goalie_lab": {
+      "splits": [
+        {
+          "name": "Sergei Bobrovsky",
+          "gsax": -4.32,
+          "gsax_low": -5.36,
+          "gsax_mid": -3.38,
+          "gsax_high": 4.42,
+          "reb_sa": 33,
+          "reb_gsax": -2.89,
+          "reb_rate": 0.074,
+          "sv_pct": 0.875,
+          "hd_sv_pct": 0.789
+        },
+        {
+          "name": "Anthony Stolarz",
+          "gsax": 1.7,
+          "gsax_low": -0.86,
+          "gsax_mid": 2.77,
+          "gsax_high": -0.21,
+          "reb_sa": 31,
+          "reb_gsax": -3.58,
+          "reb_rate": 0.084,
+          "sv_pct": 0.905,
+          "hd_sv_pct": 0.79
+        }
+      ],
+      "league_reb_rate": 0.086,
+      "pull_rates_per_60": {
+        "trail_in": 5.7,
+        "lead_in": 5.0,
+        "trail_pull": 8.86,
+        "lead_pull": 16.11
+      },
+      "pull_exposure_min": {
+        "in_net": 516,
+        "pulled": 522
+      },
+      "pull_ev": {
+        "down1": {
+          "never": 0.113,
+          "pull_150": 0.135,
+          "pull_120": 0.134,
+          "pull_90": 0.131,
+          "pull_60": 0.127,
+          "pull_30": 0.121
+        },
+        "down2": {
+          "never": 0.014,
+          "pull_150": 0.022,
+          "pull_120": 0.021,
+          "pull_90": 0.019,
+          "pull_60": 0.018,
+          "pull_30": 0.016
+        }
+      }
+    },
     "impact_leaders": [
       {
         "player_id": 8477939,
@@ -135,8 +192,8 @@
         "team": "TOR",
         "toi_min_5v5": 293.2,
         "off_rapm": -0.089,
-        "def_rapm": 0.366,
-        "total_rapm": 0.276,
+        "def_rapm": 0.367,
+        "total_rapm": 0.277,
         "war": 0.37
       },
       {
@@ -156,7 +213,7 @@
         "toi_min_5v5": 302.6,
         "off_rapm": 0.179,
         "def_rapm": -0.006,
-        "total_rapm": 0.173,
+        "total_rapm": 0.174,
         "war": 0.3
       },
       {
@@ -165,8 +222,8 @@
         "team": "TOR",
         "toi_min_5v5": 286.7,
         "off_rapm": -0.031,
-        "def_rapm": 0.152,
-        "total_rapm": 0.121,
+        "def_rapm": 0.153,
+        "total_rapm": 0.122,
         "war": 0.24
       },
       {
@@ -174,9 +231,9 @@
         "name": "Gavin McKenna",
         "team": "TOR",
         "toi_min_5v5": 226.2,
-        "off_rapm": 0.018,
-        "def_rapm": 0.045,
-        "total_rapm": 0.064,
+        "off_rapm": 0.019,
+        "def_rapm": 0.046,
+        "total_rapm": 0.065,
         "war": 0.15
       }
     ],
@@ -187,8 +244,8 @@
         "team": "TOR",
         "toi_min_5v5": 193.9,
         "off_rapm": -0.113,
-        "def_rapm": -0.129,
-        "total_rapm": -0.243,
+        "def_rapm": -0.128,
+        "total_rapm": -0.241,
         "war": -0.03
       },
       {
@@ -198,7 +255,7 @@
         "toi_min_5v5": 203.6,
         "off_rapm": -0.303,
         "def_rapm": -0.028,
-        "total_rapm": -0.332,
+        "total_rapm": -0.331,
         "war": -0.09
       },
       {
