@@ -99,6 +99,24 @@ def build_summary() -> dict[str, Any]:
                    for g in m.get("goaltenders", [])},
             },
             "trade_war": m.get("trade_target_war", {}),
+            "goalie_lab": {
+                "splits": [
+                    {
+                        "name": g.get("goalie_name"),
+                        "gsax": g.get("gsax"),
+                        "gsax_low": g.get("gsax_low"),
+                        "gsax_mid": g.get("gsax_mid"),
+                        "gsax_high": g.get("gsax_high"),
+                        "reb_sa": g.get("reb_sa"),
+                        "reb_gsax": g.get("reb_gsax"),
+                        "reb_rate": g.get("reb_rate"),
+                        "sv_pct": g.get("sv_pct"),
+                        "hd_sv_pct": g.get("hd_sv_pct"),
+                    }
+                    for g in m.get("goaltenders", [])
+                ],
+                **(m.get("goalie_lab") or {}),
+            },
             "impact_leaders": [p for p in m.get("player_impact", []) if p["toi_min_5v5"] >= 100][:5],
             "impact_laggards": [p for p in m.get("player_impact", []) if p["toi_min_5v5"] >= 100][-3:],
         }
