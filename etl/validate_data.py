@@ -166,6 +166,19 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             check(f"freshness_{fname}", "WARN", f"unreadable: {exc}")
 
+    # --- backtest file (upgrade #10; WARN only) ---
+    bt_path = DATA_DIR / "backtest.json"
+    if bt_path.exists():
+        try:
+            bt = json.loads(bt_path.read_text())
+            ok = not bt.get("error") and bt.get("games_in_sample", 0) > 0
+            check("backtest_file", "PASS" if ok else "WARN",
+                  f"{bt.get('games_in_sample')} games, error={bt.get('error')}")
+        except Exception as exc:  # noqa: BLE001
+            check("backtest_file", "WARN", f"unreadable: {exc}")
+    else:
+        check("backtest_file", "WARN", "backtest.json missing")
+
     # --- live file (written by the live workflow; never FAIL on it) ---
     live_path = DATA_DIR / "live.json"
     if live_path.exists():
