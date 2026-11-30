@@ -2515,5 +2515,123 @@
     
   })();
 </script>
+<script>
+  /* RINK-OS upgrade #7 — real prospect data. Corrects the McKenna rookie card
+     and the Marlies call-up tracker to verified stats, and adds an AHL NHLe
+     board + draft-capital section built from rink_os_data/prospects.json
+     (stamped file, same pattern as contracts.json). */
+  (function () {
+    function applyPairs(pairs) {
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          var p = n.parentNode && n.parentNode.nodeName;
+          return (p === 'SCRIPT' || p === 'STYLE') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) {
+        var t = n.nodeValue, out = t;
+        pairs.forEach(function (pr) { out = out.split(pr[0]).join(pr[1]); });
+        if (out !== t) n.nodeValue = out;
+      });
+    }
+    applyPairs([
+      ['Rookie Telemetry (26 GP)', 'Rookie Telemetry (28 GP)'],
+      ['26 / 15', '28 / 17'],
+      ['7G - 8A', '7G - 10A'],
+      ['13:59', '13:57'],
+      ['(2.48 P/60 all-situations)', '(2.61 P/60 all-situations)'],
+      ['Primary P/60, waiver status, and NHL recall readiness.', 'Real AHL stats with NHLe translation (AHL ×0.44), waiver status, and NHL recall readiness.'],
+      ['11 GP: 7-3-1 • .916 SV% • +5.2 AHL GSAx', '10 GP: 3-3-4 • .893 SV% • 2.54 GAA'],
+      ['18 GP: 8G-11A-19P • 2.64 Pri P/60', '17 GP: 10G-11A-21P • NHLe 44.6'],
+      ['17 GP: 6G-9A-15P • 2.21 Pri P/60 • PK1', '17 GP: 5G-7A-12P • NHLe 25.5 • PK1'],
+      ['18 GP: 7G-8A-15P • 56.8% AHL FOW%', '10 GP: 5G-5A-10P • NHLe 36.1'],
+      ['16 GP: 5G-7A-12P • Waiver Exempt', '15 GP: 6G-11A-17P • NHLe 40.9 • Waiver Exempt']
+    ]);
+    try {
+      document.querySelectorAll('#view-draft p').forEach(function (p) {
+        if (p.textContent === 'SOG/GP') {
+          var val = p.parentElement.querySelectorAll('p')[1];
+          if (val) val.textContent = '1.6';
+        }
+      });
+    } catch (e) { /* SOG box fix is best-effort */ }
+
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    fetch('rink_os_data/prospects.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('prospects ' + r.status); return r.json(); })
+      .then(function (d) {
+        var view = document.getElementById('view-draft');
+        if (!view) return;
+        var skaterRows = (d.marlies_skaters || []).map(function (s) {
+          return '<tr class="hover:bg-slate-900/70">' +
+            '<td class="py-2 px-2.5 font-sans font-bold text-white">' + esc(s.name) + (s.vet ? ' *' : '') + '</td>' +
+            '<td class="py-2 px-2 text-slate-300">' + esc(s.pos) + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-300">' + s.age + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-300">' + s.gp + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-300">' + s.g + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-300">' + s.a + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-200">' + s.p + '</td>' +
+            '<td class="py-2 px-2.5 text-right font-bold text-white">' + s.nhle.toFixed(1) + '</td></tr>';
+        }).join('');
+        var goalieRows = (d.marlies_goalies || []).map(function (g) {
+          return '<tr class="hover:bg-slate-900/70">' +
+            '<td class="py-2 px-2.5 font-sans font-bold text-white">' + esc(g.name) + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-300">' + g.gp + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-300">' + g.w + '-' + g.l + '-' + g.otl + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-300">' + g.gaa.toFixed(2) + '</td>' +
+            '<td class="py-2 px-2.5 text-right font-bold text-white">' + g.svp.toFixed(3).replace(/^0/, '') + '</td></tr>';
+        }).join('');
+        var board = document.createElement('div');
+        board.className = 'glass-card rounded-2xl p-5';
+        board.innerHTML =
+          '<div class="flex items-center justify-between mb-3"><div>' +
+          '<h2 class="text-base font-bold text-white">AHL Pipeline — NHLe Board (Real Stats)</h2>' +
+          '<p class="text-xs text-slate-400">Toronto Marlies skaters, 10+ GP. ' + esc(d.nhle_note || '') + '</p></div>' +
+          '<span class="px-2 py-0.5 rounded bg-ice-400/10 text-ice-400 border border-ice-400/30 font-mono text-[11px]">As of ' + esc(d.as_of) + '</span></div>' +
+          '<div class="overflow-x-auto"><table class="w-full text-xs font-mono tabular-nums">' +
+          '<thead><tr class="border-b border-slate-800 text-slate-400 text-left">' +
+          '<th class="py-2 px-2.5">Player</th><th class="py-2 px-2">Pos</th>' +
+          '<th class="py-2 px-2 text-right">Age</th><th class="py-2 px-2 text-right">GP</th>' +
+          '<th class="py-2 px-2 text-right">G</th><th class="py-2 px-2 text-right">A</th>' +
+          '<th class="py-2 px-2 text-right">P</th><th class="py-2 px-2.5 text-right">NHLe/82</th></tr></thead>' +
+          '<tbody>' + skaterRows + '</tbody></table></div>' +
+          '<div class="overflow-x-auto mt-4"><table class="w-full text-xs font-mono tabular-nums">' +
+          '<thead><tr class="border-b border-slate-800 text-slate-400 text-left">' +
+          '<th class="py-2 px-2.5">Goalie</th><th class="py-2 px-2 text-right">GP</th>' +
+          '<th class="py-2 px-2 text-right">W-L-OTL</th><th class="py-2 px-2 text-right">GAA</th>' +
+          '<th class="py-2 px-2.5 text-right">SV%</th></tr></thead>' +
+          '<tbody>' + goalieRows + '</tbody></table></div>' +
+          '<p class="text-[11px] text-slate-500 mt-3">* Veteran (age 29+). Source: ' + esc(d.source || '') + '</p>';
+        view.appendChild(board);
+
+        var capRows = (d.draft_capital || []).map(function (y) {
+          var picks = y.picks.map(function (p) {
+            return 'R' + p.round + (p.from !== 'TOR' ? ' (' + esc(p.from) + ')' : '');
+          }).join(' · ');
+          return '<tr class="hover:bg-slate-900/70">' +
+            '<td class="py-2 px-2.5 font-bold text-ice-400">' + y.year + '</td>' +
+            '<td class="py-2 px-2 text-slate-300">' + picks + '</td>' +
+            '<td class="py-2 px-2 text-right font-bold text-white">' + y.total.toFixed(2) + '</td>' +
+            '<td class="py-2 px-2.5 text-slate-400 font-sans">' + esc(y.note || '') + '</td></tr>';
+        }).join('');
+        var capital = document.createElement('div');
+        capital.className = 'glass-card rounded-2xl p-5';
+        capital.innerHTML =
+          '<div class="flex items-center justify-between mb-3"><div>' +
+          '<h2 class="text-base font-bold text-white">Draft Capital — Picks Owned</h2>' +
+          '<p class="text-xs text-slate-400">Toronto\'s own picks plus acquired picks, with PuckPedia pick values (projected slot).</p></div>' +
+          '<span class="px-2 py-0.5 rounded bg-ice-400/10 text-ice-400 border border-ice-400/30 font-mono text-[11px]">PuckPedia</span></div>' +
+          '<div class="overflow-x-auto"><table class="w-full text-xs font-mono tabular-nums">' +
+          '<thead><tr class="border-b border-slate-800 text-slate-400 text-left">' +
+          '<th class="py-2 px-2.5">Year</th><th class="py-2 px-2">Picks owned</th>' +
+          '<th class="py-2 px-2 text-right">Total value</th><th class="py-2 px-2.5">Notes</th></tr></thead>' +
+          '<tbody>' + capRows + '</tbody></table></div>';
+        view.appendChild(capital);
+      })
+      .catch(function () { /* prospects file unavailable: keep built-in values */ });
+  })();
+</script>
 </body>
 </html>
