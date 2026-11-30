@@ -2633,5 +2633,160 @@
       .catch(function () { /* prospects file unavailable: keep built-in values */ });
   })();
 </script>
+<script>
+  /* RINK-OS upgrade #8 — deeper goalie analytics. Patches the tandem header,
+     goalie cards (GSAx / SV% / HDSV%), and the danger-split rows from the
+     nightly summary's goalie_lab block, and adds a Goalie Lab section with
+     rebound control and goalie-pull expected value. */
+  (function () {
+    function applyPairs(pairs) {
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          var p = n.parentNode && n.parentNode.nodeName;
+          return (p === 'SCRIPT' || p === 'STYLE') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) {
+        var t = n.nodeValue, out = t;
+        pairs.forEach(function (pr) { out = out.split(pr[0]).join(pr[1]); });
+        if (out !== t) n.nodeValue = out;
+      });
+    }
+    applyPairs([
+      ['GSAx by Shot Danger & Pre-Shot Movement', 'GSAx by Shot Danger (xG Bands)'],
+      ['Comparing Stolarz vs. Bobrovsky across shot-type categories.', 'Real splits from the SOG xG model. Bands by shot xG; rebounds are shots within 3 seconds of the previous one.']
+    ]);
+
+    function fmt(v) { return (v >= 0 ? '+' : '-') + Math.abs(v).toFixed(1); }
+    function pct(v) { return (v * 100).toFixed(1) + '%'; }
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function signClass(el, v) {
+      el.classList.remove('text-emerald-400', 'text-rose-400', 'text-amber-400', 'text-slate-400');
+      el.classList.add(v >= 0 ? 'text-emerald-400' : 'text-rose-400');
+    }
+
+    fetch('rink_os_data/rink_os_summary.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('summary ' + r.status); return r.json(); })
+      .then(function (s) {
+        var lab = s && s.model && s.model.goalie_lab;
+        if (!lab || !lab.splits) return;
+        var view = document.getElementById('view-goalie');
+        if (!view) return;
+        var byLast = {};
+        lab.splits.forEach(function (g) { byLast[g.name.split(' ').pop()] = g; });
+        var stol = byLast['Stolarz'], bob = byLast['Bobrovsky'];
+        if (!stol || !bob) return;
+
+        // Tandem header spans
+        var walker = document.createTreeWalker(view, NodeFilter.SHOW_TEXT, null);
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(function (n) {
+          var t = n.nodeValue.trim();
+          if (/^Stolarz [+-]\d+\.\d+ GSAx$/.test(t)) {
+            n.nodeValue = 'Stolarz ' + fmt(stol.gsax) + ' GSAx';
+            signClass(n.parentElement, stol.gsax);
+          } else if (/^Bobrovsky [+-]\d+\.\d+ GSAx$/.test(t)) {
+            n.nodeValue = 'Bobrovsky ' + fmt(bob.gsax) + ' GSAx';
+            signClass(n.parentElement, bob.gsax);
+          }
+        });
+
+        // Per-card GSAx headline + SV% / HDSV% boxes
+        [['Anthony Stolarz', stol], ['Sergei Bobrovsky', bob]].forEach(function (pair) {
+          var full = pair[0], g = pair[1], card = null;
+          view.querySelectorAll('h1,h2,h3,p,span,div').forEach(function (el) {
+            if (!card && el.children.length === 0 && el.textContent.indexOf(full) >= 0) {
+              var c = el.closest('.glass-card');
+              if (c) card = c;
+            }
+          });
+          if (!card) return;
+          var w2 = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, null);
+          var ns = [];
+          while (w2.nextNode()) ns.push(w2.currentNode);
+          ns.forEach(function (n) {
+            if (/^[+-]\d+\.\d+ GSAx$/.test(n.nodeValue.trim())) n.nodeValue = fmt(g.gsax) + ' GSAx';
+          });
+          card.querySelectorAll('p').forEach(function (p) {
+            var lab2 = p.textContent.trim();
+            if (lab2 === 'SV%' || lab2 === 'HDSV%') {
+              var val = p.parentElement.querySelectorAll('p')[1];
+              if (val) val.textContent = (lab2 === 'SV%' ? g.sv_pct : g.hd_sv_pct).toFixed(3).replace(/^0/, '');
+            }
+          });
+        });
+
+        // Danger-split rows
+        var rowMap = [
+          ['Perimeter / Unscreened Shots', 'Low danger (xG < 0.05)', stol.gsax_low, bob.gsax_low],
+          ['Mid-Slot Wrist / Snap Shots', 'Mid danger (xG 0.05–0.20)', stol.gsax_mid, bob.gsax_mid],
+          ['High-Danger Rebounds & Screens', 'High danger (xG > 0.20)', stol.gsax_high, bob.gsax_high],
+          ['Royal-Road Cross-Ice One-Timers', 'Rebound shots (≤3s)', stol.reb_gsax, bob.reb_gsax]
+        ];
+        view.querySelectorAll('span').forEach(function (sp) {
+          rowMap.forEach(function (row) {
+            if (sp.textContent.trim() === row[0]) {
+              sp.textContent = row[1];
+              var strongs = sp.parentElement.querySelectorAll('strong');
+              if (strongs.length >= 2) {
+                strongs[0].textContent = 'Stolarz ' + fmt(row[2]);
+                signClass(strongs[0], row[2]);
+                strongs[1].textContent = 'Bob ' + fmt(row[3]);
+                signClass(strongs[1], row[3]);
+              }
+            }
+          });
+        });
+
+        // Goalie Lab section: rebound control + pull EV
+        var rebRows = lab.splits.map(function (g) {
+          return '<tr class="hover:bg-slate-900/70">' +
+            '<td class="py-2 px-2.5 font-sans font-bold text-white">' + esc(g.name) + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-300">' + g.reb_sa + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-200">' + pct(g.reb_rate) + '</td>' +
+            '<td class="py-2 px-2 text-right text-slate-300">' + pct(lab.league_reb_rate || 0) + '</td>' +
+            '<td class="py-2 px-2.5 text-right font-bold ' + (g.reb_gsax >= 0 ? 'text-emerald-400' : 'text-rose-400') + '">' + fmt(g.reb_gsax) + '</td></tr>';
+        }).join('');
+        function evRow(label, row) {
+          if (!row) return '';
+          var keys = ['never', 'pull_150', 'pull_120', 'pull_90', 'pull_60', 'pull_30'];
+          var best = Math.max.apply(null, keys.map(function (k) { return row[k]; }));
+          var cells = keys.map(function (k) {
+            var cls = row[k] === best ? 'text-emerald-400 font-bold' : 'text-slate-200';
+            return '<td class="py-2 px-2 text-right ' + cls + '">' + pct(row[k]) + '</td>';
+          }).join('');
+          return '<tr class="hover:bg-slate-900/70"><td class="py-2 px-2.5 font-sans font-bold text-white">' + label + '</td>' + cells + '</tr>';
+        }
+        var ev = lab.pull_ev || {}, rates = lab.pull_rates_per_60 || {}, expo = lab.pull_exposure_min || {};
+        var section = document.createElement('div');
+        section.className = 'glass-card rounded-2xl p-5';
+        section.innerHTML =
+          '<div class="flex items-center justify-between mb-3"><div>' +
+          '<h2 class="text-base font-bold text-white">Goalie Lab — Rebound Control &amp; Pull EV</h2>' +
+          '<p class="text-xs text-slate-400">Rebound rate = share of shots faced that are rebounds. Pull EV = win probability for the trailing team with 3:00 left, from league-measured scoring rates.</p></div>' +
+          '<span class="px-2 py-0.5 rounded bg-ice-400/10 text-ice-400 border border-ice-400/30 font-mono text-[11px]">Upgrade #8</span></div>' +
+          '<div class="overflow-x-auto"><table class="w-full text-xs font-mono tabular-nums">' +
+          '<thead><tr class="border-b border-slate-800 text-slate-400 text-left">' +
+          '<th class="py-2 px-2.5">Goalie</th><th class="py-2 px-2 text-right">Rebound SA</th>' +
+          '<th class="py-2 px-2 text-right">Rebound rate</th><th class="py-2 px-2 text-right">League avg</th>' +
+          '<th class="py-2 px-2.5 text-right">Rebound GSAx</th></tr></thead>' +
+          '<tbody>' + rebRows + '</tbody></table></div>' +
+          '<div class="overflow-x-auto mt-4"><table class="w-full text-xs font-mono tabular-nums">' +
+          '<thead><tr class="border-b border-slate-800 text-slate-400 text-left">' +
+          '<th class="py-2 px-2.5">Situation (3:00 left)</th><th class="py-2 px-2 text-right">Never pull</th>' +
+          '<th class="py-2 px-2 text-right">Pull @2:30</th><th class="py-2 px-2 text-right">Pull @2:00</th>' +
+          '<th class="py-2 px-2 text-right">Pull @1:30</th><th class="py-2 px-2 text-right">Pull @1:00</th>' +
+          '<th class="py-2 px-2 text-right">Pull @0:30</th></tr></thead>' +
+          '<tbody>' + evRow('Down 1', ev.down1) + evRow('Down 2', ev.down2) + '</tbody></table></div>' +
+          '<p class="text-[11px] text-slate-500 mt-3">Measured on the final 5 minutes of 1- and 2-goal games across the league sample (' + (expo.pulled || 0) + ' team-minutes with the goalie pulled, ' + (expo.in_net || 0) + ' in net, from shift data). ' +
+          'Scoring rates per 60 — trailing team: ' + (rates.trail_in || 0) + ' in net → ' + (rates.trail_pull || 0) + ' pulled; leading team: ' + (rates.lead_in || 0) + ' → ' + (rates.lead_pull || 0) + ' into the empty net. Tied at 0:00 counts as a 50% OT win.</p>';
+        view.appendChild(section);
+      })
+      .catch(function () { /* summary unavailable: keep built-in values */ });
+  })();
+</script>
 </body>
 </html>
