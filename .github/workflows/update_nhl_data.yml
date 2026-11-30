@@ -30,6 +30,7 @@ jobs:
           python etl/rink_os_etl.py
           python etl/league_etl.py
           python etl/build_metrics.py
+          python etl/backtest.py
           python etl/build_summary.py
           python etl/validate_data.py
 
