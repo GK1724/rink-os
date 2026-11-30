@@ -2,7 +2,7 @@
   "meta": {
     "team": "TOR",
     "season": "20262027",
-    "generated_at_utc": "2026-11-30T14:24:31.379067+00:00",
+    "generated_at_utc": "2026-11-30T23:53:41.864989+00:00",
     "source": "NHL standings/now + stats team summary"
   },
   "gp": 28,
@@ -28,9 +28,9 @@
   "pp_pct": 26.32,
   "pk_pct": 82.35,
   "model": {
-    "cf_pct": 47.6,
-    "xgf": 50.55,
-    "xga": 57.24,
+    "cf_pct": 47.7,
+    "xgf": 50.52,
+    "xga": 57.18,
     "xgf_pct": 46.9,
     "hda_against": 182,
     "goaltenders": [
@@ -71,22 +71,22 @@
       }
     },
     "team_war": {
-      "skaters": 2.01,
+      "skaters": 1.98,
       "goalies": -0.44,
-      "total_to_date": 1.57,
-      "projected_82": 6.4,
+      "total_to_date": 1.54,
+      "projected_82": 6.3,
       "games_played": 20,
-      "replacement_level_xg60": -0.179,
+      "replacement_level_xg60": -0.175,
       "alpha": 300.0,
-      "stints": 106215,
+      "stints": 105834,
       "players": 788,
       "scope": "league-wide"
     },
     "league_ranks": {
       "xgf": 23,
       "xgf_ord": "23rd",
-      "xga": 24,
-      "xga_ord": "24th",
+      "xga": 23,
+      "xga_ord": "23rd",
       "cf_pct": 26,
       "cf_pct_ord": "26th",
       "xgf_pct": 26,
@@ -96,9 +96,9 @@
       "William Nylander": 0.37,
       "Ryan Tverberg": 0.04,
       "John Tavares": 0.19,
-      "Oliver Ekman-Larsson": 0.3,
-      "Vinni Lettieri": 0.03,
+      "Oliver Ekman-Larsson": 0.29,
       "Morgan Rielly": 0.24,
+      "Vinni Lettieri": 0.03,
       "Bo Groulx": 0.03,
       "Gavin McKenna": 0.15,
       "Nick Blankenburg": 0.04,
@@ -106,7 +106,7 @@
       "Chris Tanev": 0.11,
       "Auston Matthews": 0.17,
       "Troy Stecher": 0.12,
-      "Jack Roslovic": 0.09,
+      "Jack Roslovic": 0.08,
       "Dakota Joshua": 0.02,
       "Marshall Rifai": 0.01,
       "Darren Raddysh": 0.08,
@@ -115,7 +115,7 @@
       "Brandon Duhaime": 0.02,
       "Kirill Marchenko": 0.0,
       "Easton Cowan": -0.01,
-      "Colton Sissons": -0.03,
+      "Colton Sissons": -0.04,
       "Teddy Blueger": -0.09,
       "Dakota Mermis": -0.03,
       "Zack MacEwen": -0.06,
@@ -124,16 +124,16 @@
     },
     "trade_war": {
       "Adam Larsson": 0.16,
-      "Marcus Pettersson": 0.18,
-      "Rasmus Andersson": 0.16,
-      "Alexandre Carrier": -0.06
+      "Marcus Pettersson": 0.13,
+      "Rasmus Andersson": 0.09,
+      "Alexandre Carrier": -0.07
     },
     "goalie_lab": {
       "splits": [
         {
           "name": "Sergei Bobrovsky",
           "gsax": -4.32,
-          "gsax_low": -5.37,
+          "gsax_low": -5.36,
           "gsax_mid": -3.38,
           "gsax_high": 4.42,
           "reb_sa": 33,
@@ -157,20 +157,20 @@
       ],
       "league_reb_rate": 0.086,
       "pull_rates_per_60": {
-        "trail_in": 5.7,
-        "lead_in": 5.0,
-        "trail_pull": 8.86,
-        "lead_pull": 16.11
+        "trail_in": 5.74,
+        "lead_in": 5.04,
+        "trail_pull": 8.77,
+        "lead_pull": 15.95
       },
       "pull_exposure_min": {
-        "in_net": 516,
-        "pulled": 522
+        "in_net": 512,
+        "pulled": 527
       },
       "pull_ev": {
         "down1": {
-          "never": 0.113,
+          "never": 0.114,
           "pull_150": 0.135,
-          "pull_120": 0.134,
+          "pull_120": 0.133,
           "pull_90": 0.131,
           "pull_60": 0.127,
           "pull_30": 0.121
@@ -191,9 +191,9 @@
         "name": "William Nylander",
         "team": "TOR",
         "toi_min_5v5": 293.2,
-        "off_rapm": -0.089,
+        "off_rapm": -0.092,
         "def_rapm": 0.367,
-        "total_rapm": 0.277,
+        "total_rapm": 0.275,
         "war": 0.37
       },
       {
@@ -201,9 +201,9 @@
         "name": "John Tavares",
         "team": "TOR",
         "toi_min_5v5": 175.1,
-        "off_rapm": -0.041,
-        "def_rapm": 0.26,
-        "total_rapm": 0.219,
+        "off_rapm": -0.04,
+        "def_rapm": 0.258,
+        "total_rapm": 0.217,
         "war": 0.19
       },
       {
@@ -211,10 +211,10 @@
         "name": "Oliver Ekman-Larsson",
         "team": "TOR",
         "toi_min_5v5": 302.6,
-        "off_rapm": 0.179,
-        "def_rapm": -0.006,
-        "total_rapm": 0.174,
-        "war": 0.3
+        "off_rapm": 0.18,
+        "def_rapm": -0.007,
+        "total_rapm": 0.173,
+        "war": 0.29
       },
       {
         "player_id": 8476853,
@@ -222,8 +222,8 @@
         "team": "TOR",
         "toi_min_5v5": 286.7,
         "off_rapm": -0.031,
-        "def_rapm": 0.153,
-        "total_rapm": 0.122,
+        "def_rapm": 0.156,
+        "total_rapm": 0.124,
         "war": 0.24
       },
       {
@@ -231,9 +231,9 @@
         "name": "Gavin McKenna",
         "team": "TOR",
         "toi_min_5v5": 226.2,
-        "off_rapm": 0.019,
-        "def_rapm": 0.046,
-        "total_rapm": 0.065,
+        "off_rapm": 0.02,
+        "def_rapm": 0.044,
+        "total_rapm": 0.064,
         "war": 0.15
       }
     ],
@@ -243,10 +243,10 @@
         "name": "Colton Sissons",
         "team": "TOR",
         "toi_min_5v5": 193.9,
-        "off_rapm": -0.113,
-        "def_rapm": -0.128,
-        "total_rapm": -0.241,
-        "war": -0.03
+        "off_rapm": -0.115,
+        "def_rapm": -0.132,
+        "total_rapm": -0.247,
+        "war": -0.04
       },
       {
         "player_id": 8476927,
@@ -254,8 +254,8 @@
         "team": "TOR",
         "toi_min_5v5": 203.6,
         "off_rapm": -0.303,
-        "def_rapm": -0.028,
-        "total_rapm": -0.331,
+        "def_rapm": -0.027,
+        "total_rapm": -0.33,
         "war": -0.09
       },
       {
