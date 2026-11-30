@@ -147,6 +147,15 @@ def build_goaltender_summary(shots: pd.DataFrame, players: pd.DataFrame) -> list
         hd_ga = int(hd["is_goal"].sum())
         hd_sv_pct = round((hd_sa - hd_ga) / hd_sa, 3) if hd_sa else 0.0
 
+        def band_gsax(lo: float, hi: float) -> float:
+            b = grp[(grp["xg_sog"] >= lo) & (grp["xg_sog"] < hi)]
+            return round(float(b["xg_sog"].sum()) - int(b["is_goal"].sum()), 2)
+
+        reb = grp[grp["rebound"] == 1] if "rebound" in grp else grp.iloc[0:0]
+        reb_sa = len(reb)
+        reb_gsax = round(float(reb["xg_sog"].sum()) - int(reb["is_goal"].sum()), 2) if reb_sa else 0.0
+        reb_rate = round(reb_sa / shots_against, 3) if shots_against else 0.0
+
         results.append(
             {
                 "goalie_id": gid,
@@ -158,10 +167,147 @@ def build_goaltender_summary(shots: pd.DataFrame, players: pd.DataFrame) -> list
                 "sv_pct": sv_pct,
                 "hd_shots_against": hd_sa,
                 "hd_sv_pct": hd_sv_pct,
+                "gsax_low": band_gsax(0.0, 0.05),
+                "gsax_mid": band_gsax(0.05, 0.20),
+                "gsax_high": band_gsax(0.20, 1.01),
+                "reb_sa": reb_sa,
+                "reb_gsax": reb_gsax,
+                "reb_rate": reb_rate,
             }
         )
 
     return sorted(results, key=lambda x: x["shots_against"], reverse=True)
+
+
+
+def build_goalie_lab(lshots: pd.DataFrame, lshifts: pd.DataFrame,
+                     lplayers: pd.DataFrame) -> dict[str, Any]:
+    """Upgrade #8: league rebound context + goalie-pull EV.
+
+    Pull rates are measured on 15-second cells in the final 5 minutes of
+    regulation in 1- and 2-goal games across the league sample: a trailing
+    team's goalie counts as pulled when no goalie shift covers the cell
+    (shift data), and goals are credited by their exact time and the score
+    state before them. Win probability is a backward-induction DP over the
+    measured Poisson rates (tied at 0:00 -> OT = 50%).
+    """
+    out: dict[str, Any] = {}
+    if "xg_sog" not in lshots:
+        lshots = lshots.copy()
+        lshots["xg_sog"] = compute_xg_sog(lshots)
+    lsog = lshots[lshots["event_type"].isin({"goal", "shot-on-goal"}) & lshots["goalie_id"].notna()]
+    rates = lsog.groupby("goalie_id").apply(
+        lambda g: pd.Series({"sa": len(g), "reb": float((g["rebound"] == 1).mean())}),
+        include_groups=False)
+    out["league_reb_rate"] = round(float(rates[rates["sa"] >= 200]["reb"].mean()), 3) if (rates["sa"] >= 200).any() else 0.0
+
+    goals = lshots[lshots["is_goal"]].copy()
+    if goals.empty:
+        return out
+    goals["abs_seconds"] = (goals["period"] - 1) * 1200 + goals["period_seconds"]
+    goalie_ids = set(lplayers.loc[lplayers["position_code"] == "G", "player_id"])
+    gsh = lshifts[lshifts["player_id"].isin(goalie_ids) & (lshifts["period"] == 3)]
+    coverage: dict[tuple, list] = {}
+    for (gid, team), grp in gsh.groupby(["game_id", "team_abbrev"]):
+        coverage[(gid, team)] = sorted((2400 + int(r.start_seconds), 2400 + int(r.end_seconds))
+                                       for r in grp.itertuples())
+    timelines: dict[int, list] = {}
+    game_teams: dict[int, tuple] = {}
+    for gid, g in goals.groupby("game_id"):
+        teams = g["event_team_abbrev"].drop_duplicates().tolist()
+        if len(teams) != 2:
+            continue
+        game_teams[gid] = (teams[0], teams[1])
+        timelines[gid] = sorted((int(r.abs_seconds), r.event_team_abbrev) for r in g.itertuples())
+
+    CELL = 15
+    exp_in = exp_pull = 0
+    g_in = {"trail": 0, "lead": 0}
+    g_pull = {"trail": 0, "lead": 0}
+
+    def covered(gid, team, t):
+        return any(a <= t < b for a, b in coverage.get((gid, team), []))
+
+    for gid, (tA, tB) in game_teams.items():
+        timeline = timelines[gid]
+        def score_at(t, _tl=timeline, _a=tA, _b=tB):
+            s = {_a: 0, _b: 0}
+            for sec, tm in _tl:
+                if sec <= t:
+                    s[tm] += 1
+            return s
+        for t in range(3300, 3600, CELL):
+            s = score_at(t)
+            for team, opp in ((tA, tB), (tB, tA)):
+                if s[opp] - s[team] in (1, 2):
+                    if covered(gid, team, t):
+                        exp_in += 1
+                    else:
+                        exp_pull += 1
+        for sec, tm in timeline:
+            if not (3300 <= sec < 3600):
+                continue
+            before = {tA: 0, tB: 0}
+            for s2, tm2 in timeline:
+                if s2 < sec:
+                    before[tm2] += 1
+            other = tB if tm == tA else tA
+            deficit = before[other] - before[tm]
+            cell_t = 3300 + int((sec - 3300) // CELL) * CELL
+            if deficit > 0:
+                if covered(gid, tm, cell_t):
+                    g_in["trail"] += 1
+                else:
+                    g_pull["trail"] += 1
+            elif deficit < 0:
+                if not covered(gid, other, cell_t):
+                    g_pull["lead"] += 1
+                else:
+                    g_in["lead"] += 1
+
+    min_in = exp_in * CELL / 60
+    min_pull = exp_pull * CELL / 60
+    if not min_in or not min_pull:
+        return out
+    lam = {
+        "trail_in": g_in["trail"] / min_in / 60,
+        "lead_in": g_in["lead"] / min_in / 60,
+        "trail_pull": g_pull["trail"] / min_pull / 60,
+        "lead_pull": g_pull["lead"] / min_pull / 60,
+    }
+    out["pull_rates_per_60"] = {k: round(v * 3600, 2) for k, v in lam.items()}
+    out["pull_exposure_min"] = {"in_net": round(min_in), "pulled": round(min_pull)}
+
+    def win_prob(deficit: int, seconds_left: int, pull_at: int) -> float:
+        steps = int(seconds_left // CELL)
+        V = {d: (1.0 if d > 0 else 0.5 if d == 0 else 0.0) for d in (-3, -2, -1, 0, 1)}
+        for i in range(1, steps + 1):
+            r = i * CELL
+            newV = {1: 1.0}
+            for d in (-3, -2, -1, 0):
+                pulled = d < 0 and pull_at > 0 and r <= pull_at
+                if d == 0:
+                    lt = ll = (lam["trail_in"] + lam["lead_in"]) / 2
+                elif pulled:
+                    lt, ll = lam["trail_pull"], lam["lead_pull"]
+                else:
+                    lt, ll = lam["trail_in"], lam["lead_in"]
+                pt = 1 - float(np.exp(-lt * CELL))
+                pl = 1 - float(np.exp(-ll * CELL))
+                up = V[d + 1] if d + 1 <= 0 else 1.0
+                dn = V[d - 1] if d - 1 >= -3 else 0.0
+                newV[d] = (1 - pt - pl) * V[d] + pt * up + pl * dn
+            V = newV
+        return round(float(V[-deficit]), 3)
+
+    ev: dict[str, Any] = {}
+    for deficit in (1, 2):
+        row = {"never": win_prob(deficit, 180, 0)}
+        for T in (150, 120, 90, 60, 30):
+            row[f"pull_{T}"] = win_prob(deficit, 180, T)
+        ev[f"down{deficit}"] = row
+    out["pull_ev"] = ev
+    return out
 
 
 def build_5v5_pair_chemistry(shots: pd.DataFrame, players: pd.DataFrame, min_corsi: int = 25) -> list[dict[str, Any]]:
@@ -504,6 +650,7 @@ def run_metrics(data_dir: Path = DATA_DIR) -> dict[str, Any]:
     league_table: list[dict[str, Any]] = []
     league_ranks: dict[str, Any] = {}
     league_impact: list[dict[str, Any]] = []
+    goalie_lab: dict[str, Any] = {}
     impact, rapm_meta = build_player_impact(shots, shifts, players)
     league_shots_path = data_dir / "league_shot_events.parquet"
     if league_shots_path.exists():
@@ -514,6 +661,11 @@ def run_metrics(data_dir: Path = DATA_DIR) -> dict[str, Any]:
         lshots["xg"] = compute_xg(lshots)
         league_table, league_ranks = build_league_table(lshots)
         league_impact, league_meta = build_league_rapm(lshots, lshifts, lplayers)
+        try:
+            goalie_lab = build_goalie_lab(lshots, lshifts, lplayers)
+        except Exception:
+            logger.exception("goalie lab failed")
+            goalie_lab = {}
         tor_impact = [p for p in league_impact if p["team"] == "TOR"]
         if tor_impact:
             impact = tor_impact
@@ -558,6 +710,7 @@ def run_metrics(data_dir: Path = DATA_DIR) -> dict[str, Any]:
         "player_impact": impact,
         "team_war": team_war,
         "league_table_5v5": league_table,
+        "goalie_lab": goalie_lab,
         "league_ranks": league_ranks,
         "league_impact_top25": league_impact[:25],
         "trade_target_war": trade_target_war,
