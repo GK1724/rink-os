@@ -2,7 +2,7 @@
   "meta": {
     "team": "TOR",
     "season": "20262027",
-    "generated_at_utc": "2026-11-30T13:58:43.940473+00:00",
+    "generated_at_utc": "2026-11-30T14:11:12.329468+00:00",
     "source": "NHL standings/now + stats team summary"
   },
   "gp": 28,
@@ -133,7 +133,7 @@
         {
           "name": "Sergei Bobrovsky",
           "gsax": -4.32,
-          "gsax_low": -5.36,
+          "gsax_low": -5.37,
           "gsax_mid": -3.38,
           "gsax_high": 4.42,
           "reb_sa": 33,

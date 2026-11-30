@@ -19,7 +19,7 @@
       "sv_pct": 0.875,
       "hd_shots_against": 142,
       "hd_sv_pct": 0.789,
-      "gsax_low": -5.36,
+      "gsax_low": -5.37,
       "gsax_mid": -3.38,
       "gsax_high": 4.42,
       "reb_sa": 33,
@@ -234,7 +234,7 @@
       "ca": 95,
       "cf_pct": 47.5,
       "xgf": 3.77,
-      "xga": 4.7,
+      "xga": 4.71,
       "xgf_pct": 44.5
     },
     {
@@ -634,7 +634,7 @@
       "toi_min_5v5": 179.8,
       "off_rapm": -0.227,
       "def_rapm": 0.262,
-      "total_rapm": 0.035,
+      "total_rapm": 0.036,
       "war": 0.11
     },
     {
@@ -891,7 +891,7 @@
       "cf": 1295,
       "ca": 1200,
       "cf_pct": 51.9,
-      "xgf": 56.27,
+      "xgf": 56.26,
       "xga": 49.99,
       "xgf_pct": 53.0,
       "gf": 107,
@@ -963,7 +963,7 @@
       "cf": 1262,
       "ca": 1295,
       "cf_pct": 49.4,
-      "xgf": 59.52,
+      "xgf": 59.51,
       "xga": 52.48,
       "xgf_pct": 53.1,
       "gf": 103,
@@ -1024,7 +1024,7 @@
       "ca": 1154,
       "cf_pct": 49.0,
       "xgf": 54.78,
-      "xga": 50.13,
+      "xga": 50.12,
       "xgf_pct": 52.2,
       "gf": 72,
       "ga": 70
@@ -1035,7 +1035,7 @@
       "cf": 1215,
       "ca": 1151,
       "cf_pct": 51.4,
-      "xgf": 57.85,
+      "xgf": 57.84,
       "xga": 48.83,
       "xgf_pct": 54.2,
       "gf": 93,
@@ -1413,8 +1413,8 @@
       "name": "Jordan Spence",
       "team": "OTT",
       "toi_min_5v5": 380.7,
-      "off_rapm": 0.327,
-      "def_rapm": 0.007,
+      "off_rapm": 0.326,
+      "def_rapm": 0.006,
       "total_rapm": 0.333,
       "war": 0.54
     },

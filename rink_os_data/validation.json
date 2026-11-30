@@ -1,0 +1,78 @@
+{
+ "as_of": "2026-11-30 14:11 UTC",
+ "status": "PASS",
+ "passed": 14,
+ "total": 14,
+ "checks": [
+  {
+   "name": "files_parse",
+   "status": "PASS",
+   "detail": "metrics and summary JSON parse"
+  },
+  {
+   "name": "goalie_band_sums",
+   "status": "PASS",
+   "detail": "bands reconcile for 2 goalies"
+  },
+  {
+   "name": "war_arithmetic",
+   "status": "PASS",
+   "detail": "skaters 2.01 + goalies -0.44 = 1.57 vs total 1.57"
+  },
+  {
+   "name": "rate_recompute",
+   "status": "PASS",
+   "detail": "cf_pct and xgf_pct recompute cleanly"
+  },
+  {
+   "name": "league_table_shape",
+   "status": "PASS",
+   "detail": "32 teams, TOR ranks {'xgf': 23, 'xgf_ord': '23rd', 'xga': 24, 'xga_ord': '24th', 'cf_pct': 26, 'cf_pct_ord': '26th', 'xgf_pct': 26, 'xgf_pct_ord': '26th'}"
+  },
+  {
+   "name": "impact_sanity",
+   "status": "PASS",
+   "detail": "26 players, all values finite"
+  },
+  {
+   "name": "goalie_ranges",
+   "status": "PASS",
+   "detail": "sv_pct / gsax / rebound rate in range"
+  },
+  {
+   "name": "xg_calibration",
+   "status": "PASS",
+   "detail": "SOG model expected 88.4 goals vs 91 actual (ratio 0.97)"
+  },
+  {
+   "name": "pull_ev_sanity",
+   "status": "PASS",
+   "detail": "down1 never 0.113 vs pull@150 0.135; trail rate in 5.7 -> pulled 8.86"
+  },
+  {
+   "name": "summary_agreement",
+   "status": "PASS",
+   "detail": "summary matches metrics on xgf, cf_pct, GSAx"
+  },
+  {
+   "name": "roster_war_coverage",
+   "status": "PASS",
+   "detail": "28 players with model WAR in summary"
+  },
+  {
+   "name": "freshness_contracts.json",
+   "status": "PASS",
+   "detail": "as_of 2026-11-29 (1 days old)"
+  },
+  {
+   "name": "freshness_prospects.json",
+   "status": "PASS",
+   "detail": "as_of 2026-11-30 (0 days old)"
+  },
+  {
+   "name": "live_file",
+   "status": "PASS",
+   "detail": "mode IDLE"
+  }
+ ]
+}
