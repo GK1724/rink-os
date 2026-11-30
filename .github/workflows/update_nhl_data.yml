@@ -31,6 +31,7 @@ jobs:
           python etl/league_etl.py
           python etl/build_metrics.py
           python etl/build_summary.py
+          python etl/validate_data.py
 
       - name: Commit updated JSON feeds
         run: |
