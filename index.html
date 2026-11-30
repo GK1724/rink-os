@@ -2788,5 +2788,34 @@
       .catch(function () { /* summary unavailable: keep built-in values */ });
   })();
 </script>
+
+
+  <script>
+    /* RINK-OS upgrade #9 — data validation badge. Shows the nightly
+     self-validation result (rink_os_data/validation.json) under the live
+     panel on the Bench view. */
+  (function () {
+    fetch('rink_os_data/validation.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('validation ' + r.status); return r.json(); })
+      .then(function (v) {
+        var view = document.getElementById('view-bench');
+        if (!view) return;
+        var color = v.status === 'PASS' ? 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10'
+          : v.status === 'WARN' ? 'text-amber-400 border-amber-500/30 bg-amber-500/10'
+          : 'text-rose-400 border-rose-500/30 bg-rose-500/10';
+        var issues = (v.checks || []).filter(function (c) { return c.status !== 'PASS'; })
+          .map(function (c) { return c.name + ': ' + c.detail; }).join('\n');
+        var badge = document.createElement('div');
+        badge.className = 'rounded-xl border px-3.5 py-2 font-mono text-[11px] tabular-nums ' + color;
+        if (issues) badge.title = issues;
+        badge.textContent = 'Data validation: ' + v.status + ' · ' + v.passed + '/' + v.total +
+          ' checks passed · ' + (v.as_of || '');
+        var panel = document.getElementById('rinkosLivePanel');
+        if (panel && panel.parentElement === view) panel.insertAdjacentElement('afterend', badge);
+        else view.insertBefore(badge, view.firstChild);
+      })
+      .catch(function () { /* no validation file yet: show nothing */ });
+  })();
+</script>
 </body>
 </html>
