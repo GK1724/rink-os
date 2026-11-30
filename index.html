@@ -2947,5 +2947,123 @@
     });
   })();
 </script>
+<script>
+    /* RINK-OS — Glossary view. Adds a "10. Glossary" tab and a view defining
+         every metric, model and contract term used across the dashboards, in
+              plain language. Wraps the page's switchTab so the other tabs hide it. */
+    (function () {
+         var GROUPS = [
+           { title: 'Shot & Chance Metrics', terms: [
+                     ['xG (expected goals)', 'The probability that a shot becomes a goal, from a model using shot location, type, angle, rebounds and rush chances. A weak shot from the point might be 0.02 xG; a doorstep tap-in 0.60.'],
+                     ['xGF / xGA', 'Expected goals for / against — the sum of xG over all shot attempts for / against a team or player while on the ice.'],
+                     ['xGF%', 'Share of total expected goals a team earns: xGF ÷ (xGF + xGA). Above 50% means out-chancing the opponent.'],
+                     ['Fenwick', 'All unblocked shot attempts (goals, shots on goal, missed shots). Blocked shots are excluded. The team xG model runs on Fenwick events.'],
+                     ['Corsi (CF / CA, CF%)', 'All shot attempts including blocked shots. CF% is the share of attempts a team takes. A possession proxy — no shot quality in it.'],
+                     ['HDA', 'High-danger attempts — shots from the home-plate area in front of the net. A raw count, unlike the model-based danger bands.'],
+                      ['Danger bands (low / mid / high)', 'Shots grouped by their xG: low under 0.05, mid 0.05–0.20, high over 0.20. Used for the goalie splits — they show whether a goalie leaks easy shots or hard ones.'],
+                     ['Rebound shot', 'A shot taken within 3 seconds of the previous attempt — the puck was still loose. Rebound rate is how often a goalie gives one up; rebound GSAx is what those rebounds cost.'],
+                     ['SOG', 'Shots on goal — shots that would go in if the goalie were not there, plus goals. The goalie xG model runs on SOG events only.'],
+                   ]},
+           { title: 'Player Impact', terms: [
+                     ['RAPM', 'Regularized Adjusted Plus-Minus. A regression over every shift stint that splits credit among the players on the ice, separating a player’s offensive and defensive effect on xG rates from his teammates and opponents.'],
+                     ['xG/60', 'Expected goals per 60 minutes — the unit RAPM results are shown in. Nylander at +0.37 xG/60 means the Leafs’ xG rate rises by about a third of a goal per hour with him on the ice at 5v5.'],
+                     ['Stint', 'One continuous shift segment with the same players on the ice for both teams. RAPM is built from ~100,000 of these.'],
+                     ['WAR (wins above replacement)', 'A player’s total value in wins: RAPM impact plus goaltending, converted at 6.0 goals per win, measured against a replacement-level player (the 15th percentile — roughly a freely available call-up).'],
+                     ['Replacement level', 'The baseline WAR is measured against — not an average player, but the level of a player a team can pick up for free.'],
+                   ]},
+           { title: 'Goaltending', terms: [
+                     ['GSAx (goals saved above expected)', 'Goals a goalie prevented versus what the shots he faced should have produced: total xG faced minus goals allowed. Positive is good. Stolarz +1.70 means he saved 1.7 goals more than an average goalie would have on the same shots.'],
+                     ['SV%', 'Save percentage — saves ÷ shots on goal faced. League average sits around .900.'],
+                     ['HDSV%', 'High-danger save percentage — SV% on high-band shots only.'],
+                     ['GAA', 'Goals against average — goals allowed per 60 minutes played.'],
+                     ['QS% (quality start %)', 'Share of starts where the goalie posted a save percentage above the league-average threshold for that game.'],
+                     ['ACWR (acute:chronic workload ratio)', 'Recent workload (last 7 days) divided by the rolling longer-term workload. Spikes flag fatigue and injury risk. Shown on the Goalie view as a workload panel.'],
+                     ['Goalie pull / pull EV', 'Removing the goalie for an extra skater late in a game. Pull EV is the measured win probability of pulling at each moment versus never pulling, computed from real scoring rates with and without the goalie — see the Goalie Lab.'],
+                     ['Empty-net goal (EN)', 'A goal scored into the net the pulled goalie left. Counted directly from the play-by-play (no goalie on the shot).'],
+                   ]},
+           { title: 'Win Probability & Model Scores', terms: [
+                     ['WP (win probability)', 'The live model’s chance the home team wins, from the score difference and time left, fit by logistic regression on every league game this season. In overtime and shootouts it is shown as 50/50.'],
+                     ['Brier score', 'The headline accuracy score for probability forecasts: average squared error between the predicted probability and the result (1 = win, 0 = loss). Lower is better; 0.25 is coin-flip territory late in games.'],
+                     ['Log loss', 'Like Brier but punishes confident wrong answers much harder. Lower is better.'],
+                     ['AUC', 'How well a model ranks goals above non-goals (xG models) on a 0.5–1.0 scale. 0.5 is random; the xG models score ~0.76.'],
+                     ['Calibration', 'Whether predicted probabilities match reality: when the model says 30%, do teams actually win ~30% of the time? Shown as predicted-vs-actual tables on the Model Scorecard.'],
+                     ['Holdout', 'Games set aside and never used to fit a model, then used to grade it honestly. The scorecard refits win probability on the first 70% of the season and grades it on the last 30%.'],
+                     ['Out-of-sample (OOS)', 'Any grading on data the model never trained on. The xG models were trained on 2023–25 shots, so all of 2026-27 is out-of-sample; the production WP tracker only counts games after Nov 28, 2026.'],
+                     ['Backtest', 'Grading a model against games that already happened, under holdout or out-of-sample rules. The scorecard reruns it nightly.'],
+                   ]},
+           { title: 'Cap & Contracts', terms: [
+                     ['Cap hit / AAV', 'The annual charge a contract counts against the salary cap — the average annual value of the deal.'],
+                     ['LTIR (long-term injured reserve)', 'Where players hurt for 10+ games are placed. Their cap hit stops counting against the ceiling day-to-day, creating the LTIR pool.'],
+                     ['LTIR pool', 'The total cap relief available from LTIR players — the amount a team can exceed the ceiling by while they are out.'],
+                     ['Cap space', 'Ceiling plus LTIR pool minus total commitments. Positive means room to add salary.'],
+                     ['Dead cap (retained / buried)', 'Cap charges for players no longer on the roster — salary retained in a trade, or a buried contract.'],
+                     ['NMC (no-movement clause)', 'The player cannot be traded, waived or sent down without his consent.'],
+                     ['NTC (no-trade clause)', 'The player can veto trades (in full or to a list of teams, depending on the contract).'],
+                     ['M-NTC (modified no-trade clause)', 'A partial no-trade clause — the player submits a list of teams he can or cannot be traded to.'],
+                   ]},
+           { title: 'Draft & Prospects', terms: [
+                     ['NHLe (NHL equivalency)', 'Translates a player’s scoring in another league into an expected NHL points-per-82-games pace. The AHL factor used here is 0.44 (Desjardins) — an AHL point is worth 0.44 of an NHL point. A prospect at 40+ NHLe is knocking on the door.'],
+                     ['Draft pick value', 'What a pick is worth based on the historical value of players drafted at that slot (PuckPedia’s chart). A mid first-rounder is worth ~14; a seventh-rounder ~0.14.'],
+                     ['pStar / pNhl', 'Scenario-model estimates on the Draft view: the probability a prospect becomes an NHL star / an NHL regular. Typed estimates, not computed from the nightly data.'],
+                   ]},
+           { title: 'Game & Team Basics', terms: [
+                     ['5v5', 'Five skaters a side — even-strength play, where most of the game happens and where the tactical, RAPM and league-table numbers are measured.'],
+                     ['PP% / PK%', 'Power-play percentage (goals per opportunity) and penalty-kill percentage (opportunities survived).'],
+                     ['TOI', 'Time on ice.'],
+                     ['Points % (PTS%)', 'Standings points earned ÷ points available. .429 means the team is earning points at a 70-point pace over 82 games.'],
+                     ['Streak codes', 'W/L/OT followed by a number — e.g. OT1 means the last game was an overtime loss, one in a row.'],
+                   ]},
+           { title: 'About the Data', terms: [
+                     ['Nightly refresh', 'A GitHub Actions job at 6:00 AM ET pulls the NHL’s public feeds, rebuilds every metric, validates the results (15 checks), and only then publishes. The LAST UPDATED bar at the top shows when it last ran.'],
+                     ['Validation', 'Automated cross-checks on every rebuild — band sums, WAR arithmetic, rate recomputation, calibration ranges. A FAIL blocks the data from publishing. The badge on the Bench view shows the latest result.'],
+                     ['Contracts & prospects files', 'The two hand-maintained data files (PuckPedia contracts, Marlies stats). They carry stamp dates, shown in the LAST UPDATED bar, and the validator warns when they pass 45 days old.'],
+                     ['Live feed', 'During games, a separate job polls the NHL feed every 5 minutes and writes the live file the Bench panel reads — score, xG race and win probability.'],
+                   ]},
+               ];
+          function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+          var main = document.querySelector('main');
+          var benchBtn = document.getElementById('tab-bench');
+          if (!main || !benchBtn) return;
+                var view = document.createElement('div');
+          view.id = 'view-glossary';
+          view.className = 'hidden space-y-5';
+          var html = '<div class="glass-card rounded-2xl p-5"><h2 class="text-base font-bold text-white">Glossary</h2>' +
+                  '<p class="text-xs text-slate-400">Every metric, model and contract term used across RINK-OS, in plain language.</p></div>';
+          GROUPS.forEach(function (g) {
+                  html += '<div class="glass-card rounded-2xl p-5"><h3 class="text-sm font-bold text-white mb-3">' + esc(g.title) + '</h3>' +
+                            '<div class="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-3">';
+                  g.terms.forEach(function (t) {
+                            html += '<div><p class="text-xs font-bold text-ice-400">' + esc(t[0]) + '</p>' +
+                                        '<p class="text-xs text-slate-300 leading-relaxed">' + esc(t[1]) + '</p></div>';
+                  });
+                  html += '</div></div>';
+          });
+          view.innerHTML = html;
+          main.appendChild(view);
+          var btn = document.createElement('button');
+          btn.id = 'tab-glossary';
+          btn.setAttribute('onclick', "switchTab('glossary')");
+          btn.className = 'nav-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap text-slate-400 hover:text-white hover:bg-slate-900 border border-transparent';
+          btn.textContent = '10. Glossary';
+          benchBtn.parentNode.appendChild(btn);
+          var ACTIVE = 'nav-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap bg-leafs-900 text-white border border-leafs-400/60 shadow-sm';
+          var INACTIVE = 'nav-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap text-slate-400 hover:text-white hover:bg-slate-900 border border-transparent';
+          var orig = window.switchTab;
+          window.switchTab = function (id) {
+                  if (id === 'glossary') {
+                            ['tactical', 'bench', 'forensics', 'special', 'cap', 'trade', 'playoffs', 'draft', 'goalie'].forEach(function (t) {
+                                        var v = document.getElementById('view-' + t); if (v) v.classList.add('hidden');
+                                                    var b = document.getElementById('tab-' + t); if (b) b.className = INACTIVE;
+                            });
+                            view.classList.remove('hidden');
+                            btn.className = ACTIVE;
+                            return;
+                  }
+                          orig(id);
+                  view.classList.add('hidden');
+                  btn.className = INACTIVE;
+          };
+    })();
+</script>
 </body>
 </html>
