@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-04 13:24 UTC",
+ "as_of": "2026-12-04 19:33 UTC",
  "status": "PASS",
  "passed": 15,
  "total": 15,
@@ -27,7 +27,7 @@
   {
    "name": "league_table_shape",
    "status": "PASS",
-   "detail": "32 teams, TOR ranks {'xgf': 23, 'xgf_ord': '23rd', 'xga': 22, 'xga_ord': '22nd', 'cf_pct': 24, 'cf_pct_ord': '24th', 'xgf_pct': 24, 'xgf_pct_ord': '24th'}"
+   "detail": "32 teams, TOR ranks {'xgf': 23, 'xgf_ord': '23rd', 'xga': 22, 'xga_ord': '22nd', 'cf_pct': 24, 'cf_pct_ord': '24th', 'xgf_pct': 23, 'xgf_pct_ord': '23rd'}"
   },
   {
    "name": "impact_sanity",
@@ -47,7 +47,7 @@
   {
    "name": "pull_ev_sanity",
    "status": "PASS",
-   "detail": "down1 never 0.108 vs pull@150 0.131; trail rate in 5.36 -> pulled 8.49"
+   "detail": "down1 never 0.108 vs pull@150 0.131; trail rate in 5.39 -> pulled 8.39"
   },
   {
    "name": "summary_agreement",
@@ -77,7 +77,7 @@
   {
    "name": "live_file",
    "status": "PASS",
-   "detail": "mode LIVE"
+   "detail": "mode IDLE"
   }
  ]
 }

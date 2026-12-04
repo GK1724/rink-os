@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-04 13:23 UTC",
+ "as_of": "2026-12-04 19:33 UTC",
  "games_in_sample": 459,
  "wp_holdout": {
   "checkpoints": {
@@ -123,21 +123,21 @@
   "note": "Production WP coefficients (fit through 2026-11-28) graded on later games only \u2014 true out-of-sample."
  },
  "xg_fenwick": {
-  "n": 38500,
-  "pred_goals": 2952.9,
+  "n": 38501,
+  "pred_goals": 2952.7,
   "actual_goals": 2944,
   "logloss": 0.2375,
-  "auc": 0.7562,
+  "auc": 0.7563,
   "bands": [
    {
     "band": "0.00-0.02",
-    "n": 10040,
+    "n": 10042,
     "predicted": 0.01,
     "actual": 0.015
    },
    {
     "band": "0.02-0.05",
-    "n": 8593,
+    "n": 8594,
     "predicted": 0.034,
     "actual": 0.039
    },
@@ -149,7 +149,7 @@
    },
    {
     "band": "0.10-0.20",
-    "n": 7806,
+    "n": 7804,
     "predicted": 0.14,
     "actual": 0.132
    },
@@ -168,39 +168,39 @@
   ]
  },
  "xg_sog": {
-  "n": 25304,
-  "pred_goals": 2870.6,
+  "n": 25309,
+  "pred_goals": 2870.9,
   "actual_goals": 2944,
   "logloss": 0.3103,
   "auc": 0.7573,
   "bands": [
    {
     "band": "0.00-0.02",
-    "n": 4433,
+    "n": 4434,
     "predicted": 0.011,
     "actual": 0.015
    },
    {
     "band": "0.02-0.05",
-    "n": 4808,
+    "n": 4813,
     "predicted": 0.034,
     "actual": 0.045
    },
    {
     "band": "0.05-0.10",
-    "n": 5318,
+    "n": 5314,
     "predicted": 0.073,
     "actual": 0.085
    },
    {
     "band": "0.10-0.20",
-    "n": 6258,
+    "n": 6260,
     "predicted": 0.148,
     "actual": 0.147
    },
    {
     "band": "0.20-0.35",
-    "n": 3673,
+    "n": 3674,
     "predicted": 0.251,
     "actual": 0.23
    },
@@ -213,8 +213,8 @@
   ]
  },
  "pull_outcomes": {
-  "games": 184,
-  "tied_pct": 0.196,
+  "games": 185,
+  "tied_pct": 0.2,
   "won_pct": 0.005,
   "en_goals_against": 70,
   "en_per_game": 0.38
