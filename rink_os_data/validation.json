@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-08 00:16 UTC",
+ "as_of": "2026-12-08 22:11 UTC",
  "status": "PASS",
  "passed": 15,
  "total": 15,
@@ -17,7 +17,7 @@
   {
    "name": "war_arithmetic",
    "status": "PASS",
-   "detail": "skaters 2.19 + goalies -0.3 = 1.89 vs total 1.89"
+   "detail": "skaters 2.16 + goalies -0.3 = 1.86 vs total 1.86"
   },
   {
    "name": "rate_recompute",
@@ -27,7 +27,7 @@
   {
    "name": "league_table_shape",
    "status": "PASS",
-   "detail": "32 teams, TOR ranks {'xgf': 23, 'xgf_ord': '23rd', 'xga': 20, 'xga_ord': '20th', 'cf_pct': 25, 'cf_pct_ord': '25th', 'xgf_pct': 22, 'xgf_pct_ord': '22nd'}"
+   "detail": "32 teams, TOR ranks {'xgf': 23, 'xgf_ord': '23rd', 'xga': 19, 'xga_ord': '19th', 'cf_pct': 25, 'cf_pct_ord': '25th', 'xgf_pct': 22, 'xgf_pct_ord': '22nd'}"
   },
   {
    "name": "impact_sanity",
@@ -47,7 +47,7 @@
   {
    "name": "pull_ev_sanity",
    "status": "PASS",
-   "detail": "down1 never 0.102 vs pull@150 0.128; trail rate in 5.13 -> pulled 8.09"
+   "detail": "down1 never 0.103 vs pull@150 0.127; trail rate in 5.17 -> pulled 7.99"
   },
   {
    "name": "summary_agreement",
@@ -72,7 +72,7 @@
   {
    "name": "backtest_file",
    "status": "PASS",
-   "detail": "482 games, error=None"
+   "detail": "485 games, error=None"
   },
   {
    "name": "live_file",
