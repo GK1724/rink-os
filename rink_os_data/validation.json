@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-08 22:11 UTC",
+ "as_of": "2026-12-10 01:15 UTC",
  "status": "PASS",
  "passed": 15,
  "total": 15,
@@ -17,7 +17,7 @@
   {
    "name": "war_arithmetic",
    "status": "PASS",
-   "detail": "skaters 2.16 + goalies -0.3 = 1.86 vs total 1.86"
+   "detail": "skaters 1.94 + goalies -0.3 = 1.64 vs total 1.64"
   },
   {
    "name": "rate_recompute",
@@ -27,7 +27,7 @@
   {
    "name": "league_table_shape",
    "status": "PASS",
-   "detail": "32 teams, TOR ranks {'xgf': 23, 'xgf_ord': '23rd', 'xga': 19, 'xga_ord': '19th', 'cf_pct': 25, 'cf_pct_ord': '25th', 'xgf_pct': 22, 'xgf_pct_ord': '22nd'}"
+   "detail": "32 teams, TOR ranks {'xgf': 24, 'xgf_ord': '24th', 'xga': 17, 'xga_ord': '17th', 'cf_pct': 24, 'cf_pct_ord': '24th', 'xgf_pct': 23, 'xgf_pct_ord': '23rd'}"
   },
   {
    "name": "impact_sanity",
@@ -47,7 +47,7 @@
   {
    "name": "pull_ev_sanity",
    "status": "PASS",
-   "detail": "down1 never 0.103 vs pull@150 0.127; trail rate in 5.17 -> pulled 7.99"
+   "detail": "down1 never 0.106 vs pull@150 0.124; trail rate in 5.38 -> pulled 7.65"
   },
   {
    "name": "summary_agreement",
@@ -62,17 +62,17 @@
   {
    "name": "freshness_contracts.json",
    "status": "PASS",
-   "detail": "as_of 2026-11-29 (9 days old)"
+   "detail": "as_of 2026-11-29 (11 days old)"
   },
   {
    "name": "freshness_prospects.json",
    "status": "PASS",
-   "detail": "as_of 2026-11-30 (8 days old)"
+   "detail": "as_of 2026-11-30 (10 days old)"
   },
   {
    "name": "backtest_file",
    "status": "PASS",
-   "detail": "485 games, error=None"
+   "detail": "495 games, error=None"
   },
   {
    "name": "live_file",
