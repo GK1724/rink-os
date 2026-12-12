@@ -533,19 +533,19 @@
       "team": "TOR",
       "toi_min_5v5": 290.9,
       "off_rapm": -0.108,
-      "def_rapm": 0.392,
-      "total_rapm": 0.284,
-      "war": 0.36
+      "def_rapm": 0.39,
+      "total_rapm": 0.282,
+      "war": 0.37
     },
     {
       "player_id": 8482525,
       "name": "Ryan Tverberg",
       "team": "TOR",
       "toi_min_5v5": 31.0,
-      "off_rapm": 0.109,
-      "def_rapm": 0.135,
+      "off_rapm": 0.111,
+      "def_rapm": 0.134,
       "total_rapm": 0.244,
-      "war": 0.03
+      "war": 0.04
     },
     {
       "player_id": 8476853,
@@ -553,8 +553,8 @@
       "team": "TOR",
       "toi_min_5v5": 287.0,
       "off_rapm": 0.049,
-      "def_rapm": 0.116,
-      "total_rapm": 0.164,
+      "def_rapm": 0.112,
+      "total_rapm": 0.161,
       "war": 0.26
     },
     {
@@ -562,19 +562,19 @@
       "name": "John Tavares",
       "team": "TOR",
       "toi_min_5v5": 178.8,
-      "off_rapm": 0.009,
-      "def_rapm": 0.144,
-      "total_rapm": 0.153,
-      "war": 0.15
+      "off_rapm": 0.012,
+      "def_rapm": 0.142,
+      "total_rapm": 0.154,
+      "war": 0.16
     },
     {
       "player_id": 8479968,
       "name": "Vinni Lettieri",
       "team": "TOR",
       "toi_min_5v5": 39.8,
-      "off_rapm": -0.085,
-      "def_rapm": 0.21,
-      "total_rapm": 0.125,
+      "off_rapm": -0.088,
+      "def_rapm": 0.212,
+      "total_rapm": 0.124,
       "war": 0.03
     },
     {
@@ -582,19 +582,19 @@
       "name": "Oliver Ekman-Larsson",
       "team": "TOR",
       "toi_min_5v5": 286.0,
-      "off_rapm": 0.178,
-      "def_rapm": -0.078,
-      "total_rapm": 0.1,
-      "war": 0.2
+      "off_rapm": 0.179,
+      "def_rapm": -0.082,
+      "total_rapm": 0.097,
+      "war": 0.21
     },
     {
       "player_id": 8480870,
       "name": "Bo Groulx",
       "team": "TOR",
       "toi_min_5v5": 46.6,
-      "off_rapm": -0.048,
-      "def_rapm": 0.119,
-      "total_rapm": 0.072,
+      "off_rapm": -0.047,
+      "def_rapm": 0.117,
+      "total_rapm": 0.07,
       "war": 0.03
     },
     {
@@ -602,9 +602,9 @@
       "name": "Kirill Marchenko",
       "team": "TOR",
       "toi_min_5v5": 178.1,
-      "off_rapm": 0.12,
-      "def_rapm": -0.057,
-      "total_rapm": 0.063,
+      "off_rapm": 0.122,
+      "def_rapm": -0.061,
+      "total_rapm": 0.061,
       "war": 0.11
     },
     {
@@ -613,28 +613,28 @@
       "team": "TOR",
       "toi_min_5v5": 204.2,
       "off_rapm": 0.04,
-      "def_rapm": 0.022,
-      "total_rapm": 0.062,
-      "war": 0.12
+      "def_rapm": 0.021,
+      "total_rapm": 0.061,
+      "war": 0.13
     },
     {
       "player_id": 8475690,
       "name": "Chris Tanev",
       "team": "TOR",
       "toi_min_5v5": 174.1,
-      "off_rapm": -0.237,
-      "def_rapm": 0.289,
-      "total_rapm": 0.052,
-      "war": 0.1
+      "off_rapm": -0.236,
+      "def_rapm": 0.287,
+      "total_rapm": 0.051,
+      "war": 0.11
     },
     {
       "player_id": 8483565,
       "name": "Nick Blankenburg",
       "team": "TOR",
       "toi_min_5v5": 74.6,
-      "off_rapm": 0.093,
-      "def_rapm": -0.048,
-      "total_rapm": 0.044,
+      "off_rapm": 0.095,
+      "def_rapm": -0.05,
+      "total_rapm": 0.045,
       "war": 0.04
     },
     {
@@ -642,10 +642,10 @@
       "name": "Auston Matthews",
       "team": "TOR",
       "toi_min_5v5": 306.1,
-      "off_rapm": 0.173,
-      "def_rapm": -0.138,
-      "total_rapm": 0.036,
-      "war": 0.16
+      "off_rapm": 0.175,
+      "def_rapm": -0.141,
+      "total_rapm": 0.034,
+      "war": 0.17
     },
     {
       "player_id": 8477426,
@@ -653,9 +653,9 @@
       "team": "TOR",
       "toi_min_5v5": 260.1,
       "off_rapm": 0.073,
-      "def_rapm": -0.045,
-      "total_rapm": 0.028,
-      "war": 0.13
+      "def_rapm": -0.047,
+      "total_rapm": 0.026,
+      "war": 0.14
     },
     {
       "player_id": 8479442,
@@ -663,9 +663,9 @@
       "team": "TOR",
       "toi_min_5v5": 312.0,
       "off_rapm": 0.036,
-      "def_rapm": -0.008,
-      "total_rapm": 0.028,
-      "war": 0.16
+      "def_rapm": -0.01,
+      "total_rapm": 0.026,
+      "war": 0.17
     },
     {
       "player_id": 8478178,
@@ -673,18 +673,18 @@
       "team": "TOR",
       "toi_min_5v5": 366.8,
       "off_rapm": 0.109,
-      "def_rapm": -0.093,
-      "total_rapm": 0.017,
-      "war": 0.18
+      "def_rapm": -0.094,
+      "total_rapm": 0.015,
+      "war": 0.19
     },
     {
       "player_id": 8478458,
       "name": "Jack Roslovic",
       "team": "TOR",
       "toi_min_5v5": 263.1,
-      "off_rapm": -0.078,
+      "off_rapm": -0.079,
       "def_rapm": 0.024,
-      "total_rapm": -0.054,
+      "total_rapm": -0.056,
       "war": 0.08
     },
     {
@@ -692,40 +692,40 @@
       "name": "Marshall Rifai",
       "team": "TOR",
       "toi_min_5v5": 25.4,
-      "off_rapm": -0.073,
+      "off_rapm": -0.074,
       "def_rapm": -0.023,
-      "total_rapm": -0.097,
-      "war": 0.0
+      "total_rapm": -0.096,
+      "war": 0.01
     },
     {
       "player_id": 8484158,
       "name": "Easton Cowan",
       "team": "TOR",
       "toi_min_5v5": 274.4,
-      "off_rapm": -0.003,
-      "def_rapm": -0.097,
+      "off_rapm": -0.002,
+      "def_rapm": -0.098,
       "total_rapm": -0.1,
-      "war": 0.04
+      "war": 0.05
     },
     {
       "player_id": 8478057,
       "name": "Dakota Joshua",
       "team": "TOR",
       "toi_min_5v5": 101.7,
-      "off_rapm": 0.185,
-      "def_rapm": -0.292,
+      "off_rapm": 0.184,
+      "def_rapm": -0.291,
       "total_rapm": -0.107,
-      "war": 0.01
+      "war": 0.02
     },
     {
       "player_id": 8476931,
       "name": "Jake McCabe",
       "team": "TOR",
       "toi_min_5v5": 329.4,
-      "off_rapm": -0.121,
-      "def_rapm": -0.0,
-      "total_rapm": -0.121,
-      "war": 0.03
+      "off_rapm": -0.122,
+      "def_rapm": -0.002,
+      "total_rapm": -0.124,
+      "war": 0.04
     },
     {
       "player_id": 8484287,
@@ -734,7 +734,7 @@
       "toi_min_5v5": 15.4,
       "off_rapm": -0.054,
       "def_rapm": -0.074,
-      "total_rapm": -0.128,
+      "total_rapm": -0.129,
       "war": 0.0
     },
     {
@@ -743,9 +743,9 @@
       "team": "TOR",
       "toi_min_5v5": 195.9,
       "off_rapm": -0.099,
-      "def_rapm": -0.077,
-      "total_rapm": -0.176,
-      "war": -0.01
+      "def_rapm": -0.08,
+      "total_rapm": -0.179,
+      "war": -0.0
     },
     {
       "player_id": 8476927,
@@ -753,18 +753,18 @@
       "team": "TOR",
       "toi_min_5v5": 208.3,
       "off_rapm": -0.231,
-      "def_rapm": -0.063,
-      "total_rapm": -0.294,
-      "war": -0.08
+      "def_rapm": -0.068,
+      "total_rapm": -0.299,
+      "war": -0.07
     },
     {
       "player_id": 8476925,
       "name": "Colton Sissons",
       "team": "TOR",
       "toi_min_5v5": 196.1,
-      "off_rapm": -0.15,
-      "def_rapm": -0.163,
-      "total_rapm": -0.313,
+      "off_rapm": -0.153,
+      "def_rapm": -0.161,
+      "total_rapm": -0.314,
       "war": -0.08
     },
     {
@@ -772,32 +772,32 @@
       "name": "Dakota Mermis",
       "team": "TOR",
       "toi_min_5v5": 72.6,
-      "off_rapm": -0.131,
+      "off_rapm": -0.132,
       "def_rapm": -0.25,
-      "total_rapm": -0.381,
-      "war": -0.05
+      "total_rapm": -0.382,
+      "war": -0.04
     },
     {
       "player_id": 8479772,
       "name": "Zack MacEwen",
       "team": "TOR",
       "toi_min_5v5": 119.4,
-      "off_rapm": -0.117,
-      "def_rapm": -0.287,
-      "total_rapm": -0.404,
+      "off_rapm": -0.118,
+      "def_rapm": -0.289,
+      "total_rapm": -0.407,
       "war": -0.08
     }
   ],
   "team_war": {
-    "skaters": 1.92,
+    "skaters": 2.09,
     "goalies": -0.44,
-    "total_to_date": 1.48,
-    "projected_82": 6.1,
+    "total_to_date": 1.65,
+    "projected_82": 6.8,
     "games_played": 20,
-    "replacement_level_xg60": -0.157,
+    "replacement_level_xg60": -0.17,
     "alpha": 300.0,
-    "stints": 106911,
-    "players": 808,
+    "stints": 107504,
+    "players": 810,
     "scope": "league-wide"
   },
   "league_table_5v5": [
@@ -808,7 +808,7 @@
       "ca": 1441,
       "cf_pct": 51.8,
       "xgf": 67.05,
-      "xga": 73.4,
+      "xga": 73.41,
       "xgf_pct": 47.7,
       "gf": 123,
       "ga": 126
@@ -819,8 +819,8 @@
       "cf": 1292,
       "ca": 1320,
       "cf_pct": 49.5,
-      "xgf": 63.6,
-      "xga": 61.82,
+      "xgf": 63.64,
+      "xga": 61.88,
       "xgf_pct": 50.7,
       "gf": 107,
       "ga": 88
@@ -839,39 +839,39 @@
     },
     {
       "team": "CAR",
-      "gp": 30,
-      "cf": 1613,
-      "ca": 1123,
-      "cf_pct": 59.0,
-      "xgf": 83.28,
-      "xga": 52.37,
-      "xgf_pct": 61.4,
-      "gf": 123,
-      "ga": 64
+      "gp": 31,
+      "cf": 1658,
+      "ca": 1178,
+      "cf_pct": 58.5,
+      "xgf": 85.78,
+      "xga": 54.76,
+      "xgf_pct": 61.0,
+      "gf": 126,
+      "ga": 66
     },
     {
       "team": "CBJ",
       "gp": 29,
       "cf": 1320,
-      "ca": 1343,
+      "ca": 1342,
       "cf_pct": 49.6,
       "xgf": 58.92,
-      "xga": 67.5,
+      "xga": 67.43,
       "xgf_pct": 46.6,
       "gf": 79,
       "ga": 88
     },
     {
       "team": "CGY",
-      "gp": 33,
-      "cf": 1579,
-      "ca": 1606,
-      "cf_pct": 49.6,
-      "xgf": 66.25,
-      "xga": 76.58,
-      "xgf_pct": 46.4,
+      "gp": 34,
+      "cf": 1636,
+      "ca": 1659,
+      "cf_pct": 49.7,
+      "xgf": 69.33,
+      "xga": 79.79,
+      "xgf_pct": 46.5,
       "gf": 85,
-      "ga": 117
+      "ga": 121
     },
     {
       "team": "CHI",
@@ -911,15 +911,15 @@
     },
     {
       "team": "DET",
-      "gp": 30,
-      "cf": 1397,
-      "ca": 1313,
-      "cf_pct": 51.5,
-      "xgf": 65.62,
-      "xga": 61.99,
-      "xgf_pct": 51.4,
-      "gf": 75,
-      "ga": 96
+      "gp": 31,
+      "cf": 1445,
+      "ca": 1358,
+      "cf_pct": 51.6,
+      "xgf": 67.72,
+      "xga": 64.23,
+      "xgf_pct": 51.3,
+      "gf": 79,
+      "ga": 101
     },
     {
       "team": "EDM",
@@ -937,8 +937,8 @@
       "team": "FLA",
       "gp": 32,
       "cf": 1343,
-      "ca": 1223,
-      "cf_pct": 52.3,
+      "ca": 1222,
+      "cf_pct": 52.4,
       "xgf": 58.43,
       "xga": 59.71,
       "xgf_pct": 49.5,
@@ -960,10 +960,10 @@
     {
       "team": "MIN",
       "gp": 34,
-      "cf": 1529,
+      "cf": 1528,
       "ca": 1515,
       "cf_pct": 50.2,
-      "xgf": 71.42,
+      "xgf": 71.35,
       "xga": 60.87,
       "xgf_pct": 54.0,
       "gf": 120,
@@ -975,7 +975,7 @@
       "cf": 1500,
       "ca": 1358,
       "cf_pct": 52.5,
-      "xgf": 71.1,
+      "xgf": 71.11,
       "xga": 65.37,
       "xgf_pct": 52.1,
       "gf": 94,
@@ -995,39 +995,39 @@
     },
     {
       "team": "NSH",
-      "gp": 31,
-      "cf": 1384,
-      "ca": 1543,
+      "gp": 32,
+      "cf": 1429,
+      "ca": 1594,
       "cf_pct": 47.3,
-      "xgf": 64.67,
-      "xga": 68.2,
-      "xgf_pct": 48.7,
-      "gf": 102,
-      "ga": 97
+      "xgf": 67.42,
+      "xga": 70.11,
+      "xgf_pct": 49.0,
+      "gf": 107,
+      "ga": 98
     },
     {
       "team": "NYI",
-      "gp": 31,
-      "cf": 1431,
-      "ca": 1442,
-      "cf_pct": 49.8,
-      "xgf": 67.46,
-      "xga": 69.43,
+      "gp": 32,
+      "cf": 1486,
+      "ca": 1487,
+      "cf_pct": 50.0,
+      "xgf": 69.85,
+      "xga": 71.93,
       "xgf_pct": 49.3,
-      "gf": 92,
-      "ga": 90
+      "gf": 94,
+      "ga": 93
     },
     {
       "team": "NYR",
-      "gp": 31,
-      "cf": 1315,
-      "ca": 1433,
+      "gp": 32,
+      "cf": 1360,
+      "ca": 1481,
       "cf_pct": 47.9,
-      "xgf": 64.23,
-      "xga": 65.51,
-      "xgf_pct": 49.5,
-      "gf": 87,
-      "ga": 97
+      "xgf": 66.47,
+      "xga": 67.61,
+      "xgf_pct": 49.6,
+      "gf": 92,
+      "ga": 101
     },
     {
       "team": "OTT",
@@ -1043,20 +1043,20 @@
     },
     {
       "team": "PHI",
-      "gp": 33,
-      "cf": 1348,
-      "ca": 1517,
+      "gp": 34,
+      "cf": 1401,
+      "ca": 1574,
       "cf_pct": 47.1,
-      "xgf": 61.15,
-      "xga": 71.22,
-      "xgf_pct": 46.2,
-      "gf": 85,
+      "xgf": 64.37,
+      "xga": 74.31,
+      "xgf_pct": 46.4,
+      "gf": 89,
       "ga": 112
     },
     {
       "team": "PIT",
       "gp": 32,
-      "cf": 1522,
+      "cf": 1521,
       "ca": 1404,
       "cf_pct": 52.0,
       "xgf": 72.43,
@@ -1067,15 +1067,15 @@
     },
     {
       "team": "SEA",
-      "gp": 29,
-      "cf": 1109,
-      "ca": 1542,
-      "cf_pct": 41.8,
-      "xgf": 51.78,
-      "xga": 65.7,
-      "xgf_pct": 44.1,
-      "gf": 98,
-      "ga": 105
+      "gp": 30,
+      "cf": 1139,
+      "ca": 1618,
+      "cf_pct": 41.3,
+      "xgf": 52.77,
+      "xga": 68.74,
+      "xgf_pct": 43.4,
+      "gf": 101,
+      "ga": 111
     },
     {
       "team": "SJS",
@@ -1091,15 +1091,15 @@
     },
     {
       "team": "STL",
-      "gp": 31,
-      "cf": 1384,
-      "ca": 1514,
-      "cf_pct": 47.8,
-      "xgf": 67.44,
-      "xga": 67.88,
+      "gp": 32,
+      "cf": 1432,
+      "ca": 1554,
+      "cf_pct": 48.0,
+      "xgf": 69.31,
+      "xga": 69.77,
       "xgf_pct": 49.8,
-      "gf": 109,
-      "ga": 100
+      "gf": 110,
+      "ga": 103
     },
     {
       "team": "TBL",
@@ -1107,8 +1107,8 @@
       "cf": 1467,
       "ca": 1191,
       "cf_pct": 55.2,
-      "xgf": 70.22,
-      "xga": 55.66,
+      "xgf": 70.28,
+      "xga": 55.7,
       "xgf_pct": 55.8,
       "gf": 94,
       "ga": 91
@@ -1127,27 +1127,27 @@
     },
     {
       "team": "UTA",
-      "gp": 32,
-      "cf": 1572,
-      "ca": 1373,
-      "cf_pct": 53.4,
-      "xgf": 76.23,
-      "xga": 60.41,
-      "xgf_pct": 55.8,
-      "gf": 108,
-      "ga": 118
+      "gp": 33,
+      "cf": 1612,
+      "ca": 1421,
+      "cf_pct": 53.1,
+      "xgf": 78.12,
+      "xga": 62.27,
+      "xgf_pct": 55.6,
+      "gf": 111,
+      "ga": 119
     },
     {
       "team": "VAN",
-      "gp": 33,
-      "cf": 1253,
-      "ca": 1508,
-      "cf_pct": 45.4,
-      "xgf": 51.61,
-      "xga": 83.32,
-      "xgf_pct": 38.2,
-      "gf": 88,
-      "ga": 146
+      "gp": 34,
+      "cf": 1304,
+      "ca": 1553,
+      "cf_pct": 45.6,
+      "xgf": 53.51,
+      "xga": 86.07,
+      "xgf_pct": 38.3,
+      "gf": 89,
+      "ga": 151
     },
     {
       "team": "VGK",
@@ -1175,45 +1175,45 @@
     },
     {
       "team": "WSH",
-      "gp": 28,
-      "cf": 1286,
-      "ca": 1212,
-      "cf_pct": 51.5,
-      "xgf": 69.03,
-      "xga": 56.17,
-      "xgf_pct": 55.1,
-      "gf": 104,
-      "ga": 99
+      "gp": 29,
+      "cf": 1362,
+      "ca": 1242,
+      "cf_pct": 52.3,
+      "xgf": 72.07,
+      "xga": 57.15,
+      "xgf_pct": 55.8,
+      "gf": 110,
+      "ga": 102
     }
   ],
   "goalie_lab": {
     "league_reb_rate": 0.087,
     "pull_rates_per_60": {
-      "trail_in": 5.36,
-      "lead_in": 5.85,
-      "trail_pull": 7.5,
-      "lead_pull": 13.77
+      "trail_in": 5.5,
+      "lead_in": 5.75,
+      "trail_pull": 7.47,
+      "lead_pull": 13.72
     },
     "pull_exposure_min": {
-      "in_net": 492,
-      "pulled": 728
+      "in_net": 491,
+      "pulled": 739
     },
     "pull_ev": {
       "down1": {
-        "never": 0.105,
+        "never": 0.108,
         "pull_150": 0.122,
-        "pull_120": 0.12,
-        "pull_90": 0.118,
-        "pull_60": 0.115,
-        "pull_30": 0.111
+        "pull_120": 0.121,
+        "pull_90": 0.119,
+        "pull_60": 0.117,
+        "pull_30": 0.113
       },
       "down2": {
-        "never": 0.012,
+        "never": 0.013,
         "pull_150": 0.017,
-        "pull_120": 0.016,
+        "pull_120": 0.017,
         "pull_90": 0.016,
-        "pull_60": 0.014,
-        "pull_30": 0.013
+        "pull_60": 0.015,
+        "pull_30": 0.014
       }
     }
   },
@@ -1229,104 +1229,104 @@
   },
   "league_impact_top25": [
     {
+      "player_id": 8477499,
+      "name": "Rasmus Ristolainen",
+      "team": "PHI",
+      "toi_min_5v5": 145.9,
+      "off_rapm": 0.427,
+      "def_rapm": 0.203,
+      "total_rapm": 0.629,
+      "war": 0.32
+    },
+    {
       "player_id": 8477949,
       "name": "Alex Tuch",
       "team": "WSH",
-      "toi_min_5v5": 212.1,
-      "off_rapm": 0.346,
-      "def_rapm": 0.306,
-      "total_rapm": 0.652,
-      "war": 0.48
+      "toi_min_5v5": 225.4,
+      "off_rapm": 0.342,
+      "def_rapm": 0.275,
+      "total_rapm": 0.617,
+      "war": 0.49
     },
     {
       "player_id": 8483490,
       "name": "Pavel Mintyukov",
       "team": "ANA",
-      "toi_min_5v5": 325.2,
-      "off_rapm": 0.286,
-      "def_rapm": 0.286,
-      "total_rapm": 0.571,
-      "war": 0.66
+      "toi_min_5v5": 308.5,
+      "off_rapm": 0.275,
+      "def_rapm": 0.295,
+      "total_rapm": 0.57,
+      "war": 0.63
     },
     {
       "player_id": 8480014,
       "name": "Gabriel Vilardi",
       "team": "WPG",
       "toi_min_5v5": 314.4,
-      "off_rapm": 0.324,
+      "off_rapm": 0.322,
       "def_rapm": 0.235,
-      "total_rapm": 0.559,
-      "war": 0.63
+      "total_rapm": 0.557,
+      "war": 0.64
+    },
+    {
+      "player_id": 8482055,
+      "name": "Drew O'Connor",
+      "team": "VAN",
+      "toi_min_5v5": 275.7,
+      "off_rapm": 0.178,
+      "def_rapm": 0.345,
+      "total_rapm": 0.523,
+      "war": 0.53
+    },
+    {
+      "player_id": 8482659,
+      "name": "Josh Doan",
+      "team": "BUF",
+      "toi_min_5v5": 253.3,
+      "off_rapm": 0.2,
+      "def_rapm": 0.31,
+      "total_rapm": 0.51,
+      "war": 0.48
     },
     {
       "player_id": 8477497,
       "name": "Sean Monahan",
       "team": "CBJ",
       "toi_min_5v5": 215.9,
-      "off_rapm": 0.232,
-      "def_rapm": 0.28,
-      "total_rapm": 0.512,
+      "off_rapm": 0.231,
+      "def_rapm": 0.273,
+      "total_rapm": 0.504,
       "war": 0.4
     },
     {
-      "player_id": 8482055,
-      "name": "Drew O'Connor",
-      "team": "VAN",
-      "toi_min_5v5": 277.3,
-      "off_rapm": 0.216,
-      "def_rapm": 0.285,
-      "total_rapm": 0.501,
-      "war": 0.51
-    },
-    {
-      "player_id": 8484873,
-      "name": "Cole Hutson",
-      "team": "WSH",
-      "toi_min_5v5": 267.8,
-      "off_rapm": 0.439,
-      "def_rapm": 0.059,
-      "total_rapm": 0.499,
-      "war": 0.49
-    },
-    {
-      "player_id": 8477499,
-      "name": "Rasmus Ristolainen",
-      "team": "PHI",
-      "toi_min_5v5": 127.0,
-      "off_rapm": 0.39,
-      "def_rapm": 0.108,
-      "total_rapm": 0.498,
-      "war": 0.23
+      "player_id": 8476873,
+      "name": "Mark Jankowski",
+      "team": "CAR",
+      "toi_min_5v5": 206.2,
+      "off_rapm": 0.425,
+      "def_rapm": 0.073,
+      "total_rapm": 0.497,
+      "war": 0.38
     },
     {
       "player_id": 8474590,
       "name": "John Carlson",
       "team": "TBL",
       "toi_min_5v5": 301.1,
-      "off_rapm": 0.214,
-      "def_rapm": 0.273,
-      "total_rapm": 0.487,
-      "war": 0.54
+      "off_rapm": 0.213,
+      "def_rapm": 0.275,
+      "total_rapm": 0.488,
+      "war": 0.55
     },
     {
-      "player_id": 8482733,
-      "name": "Logan Mailloux",
-      "team": "STL",
-      "toi_min_5v5": 101.7,
-      "off_rapm": 0.181,
-      "def_rapm": 0.297,
-      "total_rapm": 0.479,
-      "war": 0.18
-    },
-    {
-      "player_id": 8482659,
-      "name": "Josh Doan",
-      "team": "BUF",
-      "toi_min_5v5": 266.8,
-      "off_rapm": 0.161,
-      "def_rapm": 0.317,
-      "total_rapm": 0.478,
-      "war": 0.47
+      "player_id": 8484873,
+      "name": "Cole Hutson",
+      "team": "WSH",
+      "toi_min_5v5": 286.5,
+      "off_rapm": 0.434,
+      "def_rapm": 0.03,
+      "total_rapm": 0.464,
+      "war": 0.5
     },
     {
       "player_id": 8480865,
@@ -1334,19 +1334,29 @@
       "team": "MTL",
       "toi_min_5v5": 345.0,
       "off_rapm": 0.24,
-      "def_rapm": 0.223,
-      "total_rapm": 0.463,
-      "war": 0.59
+      "def_rapm": 0.221,
+      "total_rapm": 0.461,
+      "war": 0.6
     },
     {
       "player_id": 8478439,
       "name": "Travis Konecny",
       "team": "PHI",
-      "toi_min_5v5": 194.1,
-      "off_rapm": 0.349,
-      "def_rapm": 0.077,
-      "total_rapm": 0.426,
-      "war": 0.31
+      "toi_min_5v5": 207.7,
+      "off_rapm": 0.318,
+      "def_rapm": 0.111,
+      "total_rapm": 0.429,
+      "war": 0.35
+    },
+    {
+      "player_id": 8476923,
+      "name": "Damon Severson",
+      "team": "CBJ",
+      "toi_min_5v5": 327.3,
+      "off_rapm": 0.25,
+      "def_rapm": 0.148,
+      "total_rapm": 0.399,
+      "war": 0.52
     },
     {
       "player_id": 8482964,
@@ -1354,136 +1364,126 @@
       "team": "MTL",
       "toi_min_5v5": 235.0,
       "off_rapm": 0.334,
-      "def_rapm": 0.067,
-      "total_rapm": 0.401,
-      "war": 0.36
+      "def_rapm": 0.064,
+      "total_rapm": 0.398,
+      "war": 0.37
     },
     {
-      "player_id": 8476873,
-      "name": "Mark Jankowski",
-      "team": "CAR",
-      "toi_min_5v5": 195.5,
-      "off_rapm": 0.32,
-      "def_rapm": 0.074,
-      "total_rapm": 0.394,
-      "war": 0.3
-    },
-    {
-      "player_id": 8476923,
-      "name": "Damon Severson",
-      "team": "CBJ",
-      "toi_min_5v5": 327.3,
-      "off_rapm": 0.251,
-      "def_rapm": 0.143,
-      "total_rapm": 0.394,
-      "war": 0.5
-    },
-    {
-      "player_id": 8482157,
-      "name": "Will Cuylle",
-      "team": "NYR",
-      "toi_min_5v5": 260.1,
-      "off_rapm": 0.197,
-      "def_rapm": 0.188,
-      "total_rapm": 0.385,
-      "war": 0.39
+      "player_id": 8482733,
+      "name": "Logan Mailloux",
+      "team": "STL",
+      "toi_min_5v5": 93.2,
+      "off_rapm": 0.13,
+      "def_rapm": 0.265,
+      "total_rapm": 0.395,
+      "war": 0.15
     },
     {
       "player_id": 8480830,
       "name": "Andrei Svechnikov",
       "team": "CAR",
-      "toi_min_5v5": 236.0,
-      "off_rapm": 0.412,
-      "def_rapm": -0.029,
-      "total_rapm": 0.383,
-      "war": 0.35
-    },
-    {
-      "player_id": 8476468,
-      "name": "J.T. Miller",
-      "team": "NYR",
-      "toi_min_5v5": 291.3,
-      "off_rapm": 0.262,
-      "def_rapm": 0.096,
-      "total_rapm": 0.358,
-      "war": 0.42
-    },
-    {
-      "player_id": 8479343,
-      "name": "Clayton Keller",
-      "team": "UTA",
-      "toi_min_5v5": 248.5,
-      "off_rapm": 0.156,
-      "def_rapm": 0.2,
-      "total_rapm": 0.356,
-      "war": 0.35
+      "toi_min_5v5": 249.5,
+      "off_rapm": 0.381,
+      "def_rapm": -0.015,
+      "total_rapm": 0.365,
+      "war": 0.37
     },
     {
       "player_id": 8476462,
       "name": "Dougie Hamilton",
       "team": "NJD",
       "toi_min_5v5": 327.7,
-      "off_rapm": 0.287,
-      "def_rapm": 0.068,
-      "total_rapm": 0.355,
-      "war": 0.47
-    },
-    {
-      "player_id": 8478421,
-      "name": "A.J. Greer",
-      "team": "ANA",
-      "toi_min_5v5": 151.6,
-      "off_rapm": 0.101,
-      "def_rapm": 0.245,
-      "total_rapm": 0.346,
-      "war": 0.21
+      "off_rapm": 0.288,
+      "def_rapm": 0.066,
+      "total_rapm": 0.354,
+      "war": 0.48
     },
     {
       "player_id": 8479987,
       "name": "Morgan Geekie",
       "team": "BOS",
       "toi_min_5v5": 248.9,
-      "off_rapm": 0.179,
-      "def_rapm": 0.163,
+      "off_rapm": 0.181,
+      "def_rapm": 0.16,
       "total_rapm": 0.341,
-      "war": 0.34
+      "war": 0.35
     },
     {
-      "player_id": 8477500,
-      "name": "Bo Horvat",
-      "team": "NYI",
-      "toi_min_5v5": 267.6,
-      "off_rapm": 0.323,
-      "def_rapm": 0.015,
-      "total_rapm": 0.338,
-      "war": 0.37
+      "player_id": 8478421,
+      "name": "A.J. Greer",
+      "team": "ANA",
+      "toi_min_5v5": 151.6,
+      "off_rapm": 0.098,
+      "def_rapm": 0.239,
+      "total_rapm": 0.337,
+      "war": 0.21
+    },
+    {
+      "player_id": 8477946,
+      "name": "Dylan Larkin",
+      "team": "DET",
+      "toi_min_5v5": 165.7,
+      "off_rapm": 0.215,
+      "def_rapm": 0.119,
+      "total_rapm": 0.334,
+      "war": 0.23
+    },
+    {
+      "player_id": 8479343,
+      "name": "Clayton Keller",
+      "team": "UTA",
+      "toi_min_5v5": 261.4,
+      "off_rapm": 0.145,
+      "def_rapm": 0.185,
+      "total_rapm": 0.33,
+      "war": 0.36
+    },
+    {
+      "player_id": 8482157,
+      "name": "Will Cuylle",
+      "team": "NYR",
+      "toi_min_5v5": 273.9,
+      "off_rapm": 0.134,
+      "def_rapm": 0.197,
+      "total_rapm": 0.33,
+      "war": 0.38
     },
     {
       "player_id": 8480800,
       "name": "Quinn Hughes",
       "team": "MIN",
       "toi_min_5v5": 442.2,
-      "off_rapm": 0.328,
-      "def_rapm": -0.0,
-      "total_rapm": 0.327,
-      "war": 0.6
+      "off_rapm": 0.33,
+      "def_rapm": -0.007,
+      "total_rapm": 0.324,
+      "war": 0.61
     },
     {
-      "player_id": 8478500,
-      "name": "Ivan Provorov",
-      "team": "CBJ",
-      "toi_min_5v5": 178.4,
-      "off_rapm": 0.17,
-      "def_rapm": 0.155,
-      "total_rapm": 0.325,
-      "war": 0.24
+      "player_id": 8478498,
+      "name": "Jake DeBrusk",
+      "team": "VAN",
+      "toi_min_5v5": 212.3,
+      "off_rapm": 0.108,
+      "def_rapm": 0.215,
+      "total_rapm": 0.323,
+      "war": 0.29
+    },
+    {
+      "player_id": 8484304,
+      "name": "Uvis Balinskis",
+      "team": "FLA",
+      "toi_min_5v5": 139.6,
+      "off_rapm": 0.128,
+      "def_rapm": 0.187,
+      "total_rapm": 0.315,
+      "war": 0.19
     }
   ],
   "trade_target_war": {
-    "Marcus Pettersson": 0.27,
-    "Rasmus Andersson": 0.13,
-    "Adam Larsson": 0.04,
-    "Alexandre Carrier": -0.06
+    "Marcus Pettersson": 0.26,
+    "Rasmus Andersson": 0.14,
+    "Adam Larsson": 0.09,
+    "Alexandre Carrier": -0.05
   },
   "xg_model": {
     "version": "v2-gradient-boosting",
