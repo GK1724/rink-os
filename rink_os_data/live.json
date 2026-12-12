@@ -1,12 +1,48 @@
 {
- "updated_utc": "2026-12-12T07:55:12+00:00",
- "state": "IDLE",
+ "updated_utc": "2026-12-12T23:26:43+00:00",
+ "state": "PREGAME",
  "team": "TOR",
+ "game_id": 2026020519,
+ "matchup": "VGK @ TOR",
+ "tor_home": true,
+ "home": {
+  "abbrev": "TOR",
+  "score": 0,
+  "sog": 0
+ },
+ "away": {
+  "abbrev": "VGK",
+  "score": 0,
+  "sog": 0
+ },
+ "period": 1,
+ "period_type": "REG",
+ "clock": "",
+ "in_intermission": false,
+ "xg": {
+  "tor": 0.0,
+  "opp": 0.0
+ },
+ "xg_series": [
+  [
+   0,
+   0.0,
+   0.0
+  ]
+ ],
+ "wp_tor": 0.52,
+ "wp_series": [
+  [
+   0,
+   0.52
+  ]
+ ],
+ "events": [],
  "next_game": {
-  "opponent": "VGK",
+  "opponent": "ANA",
   "tor_home": true,
-  "start_utc": "2026-12-13T00:00:00Z",
-  "label": "Sat, Dec 12 \u00b7 7:00 PM ET",
-  "matchup": "VGK @ TOR"
+  "start_utc": "2026-12-14T00:00:00Z",
+  "label": "Sun, Dec 13 \u00b7 7:00 PM ET",
+  "matchup": "ANA @ TOR"
  }
 }
