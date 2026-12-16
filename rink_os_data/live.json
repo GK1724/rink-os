@@ -1,12 +1,12 @@
 {
- "updated_utc": "2026-12-15T19:28:41+00:00",
+ "updated_utc": "2026-12-16T08:58:31+00:00",
  "state": "IDLE",
  "team": "TOR",
  "next_game": {
-  "opponent": "MIN",
+  "opponent": "NJD",
   "tor_home": false,
-  "start_utc": "2026-12-16T01:00:00Z",
-  "label": "Tue, Dec 15 \u00b7 8:00 PM ET",
-  "matchup": "TOR @ MIN"
+  "start_utc": "2026-12-18T00:30:00Z",
+  "label": "Thu, Dec 17 \u00b7 7:30 PM ET",
+  "matchup": "TOR @ NJD"
  }
 }
