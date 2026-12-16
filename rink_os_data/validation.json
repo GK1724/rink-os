@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-16 04:55 UTC",
+ "as_of": "2026-12-16 20:08 UTC",
  "status": "PASS",
  "passed": 15,
  "total": 15,
@@ -17,7 +17,7 @@
   {
    "name": "war_arithmetic",
    "status": "PASS",
-   "detail": "skaters 2.18 + goalies -0.14 = 2.04 vs total 2.04"
+   "detail": "skaters 2.21 + goalies -0.15 = 2.06 vs total 2.06"
   },
   {
    "name": "rate_recompute",
@@ -42,12 +42,12 @@
   {
    "name": "xg_calibration",
    "status": "PASS",
-   "detail": "SOG model expected 111.2 goals vs 112 actual (ratio 0.99)"
+   "detail": "SOG model expected 111.1 goals vs 112 actual (ratio 0.99)"
   },
   {
    "name": "pull_ev_sanity",
    "status": "PASS",
-   "detail": "down1 never 0.11 vs pull@150 0.124; trail rate in 5.57 -> pulled 7.54"
+   "detail": "down1 never 0.109 vs pull@150 0.124; trail rate in 5.51 -> pulled 7.53"
   },
   {
    "name": "summary_agreement",
@@ -72,7 +72,7 @@
   {
    "name": "backtest_file",
    "status": "PASS",
-   "detail": "545 games, error=None"
+   "detail": "546 games, error=None"
   },
   {
    "name": "live_file",

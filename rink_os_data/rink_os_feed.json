@@ -2,7 +2,7 @@
   "meta": {
     "team": "TOR",
     "season": "20262027",
-    "generated_at_utc": "2026-12-16T04:55:15.819615+00:00",
+    "generated_at_utc": "2026-12-16T20:07:35.446198+00:00",
     "games_ingested": 35,
     "total_shot_events": 3978,
     "total_shift_records": 16453
@@ -149800,8 +149800,8 @@
       "event_id": 923,
       "period": 3,
       "period_type": "REG",
-      "time_in_period": "13:30",
-      "period_seconds": 810,
+      "time_in_period": "13:29",
+      "period_seconds": 809,
       "situation_code": "1551",
       "strength_state": "5v5",
       "event_type": "shot-on-goal",
@@ -149810,15 +149810,15 @@
       "is_corsi": true,
       "event_owner_team_id": 30,
       "is_tor_event": false,
-      "shooter_id": 8478493,
+      "shooter_id": 8480800,
       "goalie_id": 8476932,
-      "shot_type": "tip-in",
-      "raw_x": -80,
-      "raw_y": -6,
-      "norm_x": 80.0,
-      "norm_y": 6.0,
-      "shot_distance_ft": 10.82,
-      "shot_angle_deg": 33.69,
+      "shot_type": "snap",
+      "raw_x": -69,
+      "raw_y": -23,
+      "norm_x": 69.0,
+      "norm_y": 23.0,
+      "shot_distance_ft": 30.48,
+      "shot_angle_deg": 48.99,
       "tor_skaters_on_ice": [
         8476925,
         8476927,
@@ -403665,12 +403665,12 @@
       "team_abbrev": "TOR",
       "period": 2,
       "shift_number": 11,
-      "start_time": "03:22",
+      "start_time": "03:24",
       "end_time": "03:54",
-      "duration_str": "00:32",
-      "start_seconds": 202,
+      "duration_str": "00:30",
+      "start_seconds": 204,
       "end_seconds": 234,
-      "duration_seconds": 32
+      "duration_seconds": 30
     },
     {
       "game_id": 2026020544,
@@ -409329,12 +409329,12 @@
       "team_abbrev": "TOR",
       "period": 1,
       "shift_number": 6,
-      "start_time": "16:52",
+      "start_time": "16:53",
       "end_time": "17:20",
-      "duration_str": "00:28",
-      "start_seconds": 1012,
+      "duration_str": "00:27",
+      "start_seconds": 1013,
       "end_seconds": 1040,
-      "duration_seconds": 28
+      "duration_seconds": 27
     },
     {
       "game_id": 2026020544,
@@ -409730,11 +409730,11 @@
       "period": 2,
       "shift_number": 9,
       "start_time": "02:42",
-      "end_time": "03:22",
-      "duration_str": "00:40",
+      "end_time": "03:24",
+      "duration_str": "00:42",
       "start_seconds": 162,
-      "end_seconds": 202,
-      "duration_seconds": 40
+      "end_seconds": 204,
+      "duration_seconds": 42
     },
     {
       "game_id": 2026020544,
@@ -410914,11 +410914,11 @@
       "period": 1,
       "shift_number": 5,
       "start_time": "15:48",
-      "end_time": "16:52",
-      "duration_str": "01:04",
+      "end_time": "16:53",
+      "duration_str": "01:05",
       "start_seconds": 948,
-      "end_seconds": 1012,
-      "duration_seconds": 64
+      "end_seconds": 1013,
+      "duration_seconds": 65
     },
     {
       "game_id": 2026020544,
