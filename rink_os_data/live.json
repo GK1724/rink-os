@@ -1,12 +1,48 @@
 {
- "updated_utc": "2026-12-30T22:47:20+00:00",
- "state": "IDLE",
+ "updated_utc": "2026-12-31T03:08:19+00:00",
+ "state": "PREGAME",
  "team": "TOR",
+ "game_id": 2026020641,
+ "matchup": "TOR @ LAK",
+ "tor_home": false,
+ "home": {
+  "abbrev": "LAK",
+  "score": 0,
+  "sog": 0
+ },
+ "away": {
+  "abbrev": "TOR",
+  "score": 0,
+  "sog": 0
+ },
+ "period": 1,
+ "period_type": "REG",
+ "clock": "",
+ "in_intermission": false,
+ "xg": {
+  "tor": 0.0,
+  "opp": 0.0
+ },
+ "xg_series": [
+  [
+   0,
+   0.0,
+   0.0
+  ]
+ ],
+ "wp_tor": 0.48,
+ "wp_series": [
+  [
+   0,
+   0.48
+  ]
+ ],
+ "events": [],
  "next_game": {
-  "opponent": "LAK",
+  "opponent": "SJS",
   "tor_home": false,
-  "start_utc": "2026-12-31T03:00:00Z",
-  "label": "Wed, Dec 30 \u00b7 10:00 PM ET",
-  "matchup": "TOR @ LAK"
+  "start_utc": "2027-01-03T00:00:00Z",
+  "label": "Sat, Jan 2 \u00b7 7:00 PM ET",
+  "matchup": "TOR @ SJS"
  }
 }
